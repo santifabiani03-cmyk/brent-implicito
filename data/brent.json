@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-01T11:08:06+00:00",
+  "actualizado": "2026-12-02T17:46:14+00:00",
   "fuentes": {
     "spot": "FRED DCOILBRENTEU (EIA, Europe Brent Spot Price FOB)",
     "futuros": "ICE Brent vía Yahoo Finance (BZ=F y contratos BZ<mes><año>.NYM)"
@@ -1608,8 +1608,8 @@
   ],
   "primera_linea": {
     "ticker": "BZ=F",
-    "precio": 89.39,
-    "ts": 1796122661
+    "precio": 92.25,
+    "ts": 1796232852
   },
   "curva": [
     {
@@ -1620,32 +1620,32 @@
     },
     {
       "ticker": "BZG27.NYM",
-      "precio": 91.73,
-      "ts": 1796122678,
+      "precio": 94.81,
+      "ts": 1796232969,
       "vencimiento": "2027-02"
     },
     {
       "ticker": "BZH27.NYM",
-      "precio": 89.39,
-      "ts": 1796122661,
+      "precio": 92.25,
+      "ts": 1796232852,
       "vencimiento": "2027-03"
     },
     {
       "ticker": "BZJ27.NYM",
-      "precio": 87.68,
-      "ts": 1796120538,
+      "precio": 90.08,
+      "ts": 1796231148,
       "vencimiento": "2027-04"
     },
     {
       "ticker": "BZK27.NYM",
-      "precio": 85.48,
-      "ts": 1796116103,
+      "precio": 89.42,
+      "ts": 1796213243,
       "vencimiento": "2027-05"
     },
     {
       "ticker": "BZM27.NYM",
-      "precio": 84.39,
-      "ts": 1796113303,
+      "precio": 86.44,
+      "ts": 1796232037,
       "vencimiento": "2027-06"
     },
     {
@@ -1656,32 +1656,32 @@
     },
     {
       "ticker": "BZQ27.NYM",
-      "precio": 82.0,
-      "ts": 1796108380,
+      "precio": 84.27,
+      "ts": 1796196617,
       "vencimiento": "2027-08"
     },
     {
       "ticker": "BZU27.NYM",
-      "precio": 77.08,
-      "ts": 1795449386,
+      "precio": 83.03,
+      "ts": 1796194053,
       "vencimiento": "2027-09"
     },
     {
       "ticker": "BZV27.NYM",
-      "precio": 77.2,
-      "ts": 1795608266,
+      "precio": 81.88,
+      "ts": 1796194317,
       "vencimiento": "2027-10"
     },
     {
       "ticker": "BZX27.NYM",
-      "precio": 76.41,
-      "ts": 1795608266,
+      "precio": 80.81,
+      "ts": 1796186689,
       "vencimiento": "2027-11"
     },
     {
       "ticker": "BZZ27.NYM",
-      "precio": 77.27,
-      "ts": 1796090994,
+      "precio": 79.96,
+      "ts": 1796222203,
       "vencimiento": "2027-12"
     },
     {
@@ -1710,8 +1710,8 @@
     },
     {
       "ticker": "BZZ28.NYM",
-      "precio": 72.74,
-      "ts": 1796112392,
+      "precio": 73.26,
+      "ts": 1796230746,
       "vencimiento": "2028-12"
     },
     {
