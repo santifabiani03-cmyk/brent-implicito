@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-04T11:12:15+00:00",
+  "actualizado": "2026-12-05T03:46:29+00:00",
   "fuentes": {
     "spot": "FRED DCOILBRENTEU (EIA, Europe Brent Spot Price FOB)",
     "futuros": "ICE Brent vía Yahoo Finance (BZ=F y contratos BZ<mes><año>.NYM)"
@@ -1608,38 +1608,38 @@
   ],
   "primera_linea": {
     "ticker": "BZ=F",
-    "precio": 90.85,
-    "ts": 1796382122
+    "precio": 91.44,
+    "ts": 1796421570
   },
   "curva": [
     {
       "ticker": "BZG27.NYM",
-      "precio": 90.85,
-      "ts": 1796382122,
+      "precio": 91.44,
+      "ts": 1796421570,
       "vencimiento": "2027-02"
     },
     {
       "ticker": "BZH27.NYM",
-      "precio": 88.34,
-      "ts": 1796382070,
+      "precio": 88.6,
+      "ts": 1796421597,
       "vencimiento": "2027-03"
     },
     {
       "ticker": "BZJ27.NYM",
-      "precio": 86.06,
-      "ts": 1796381113,
+      "precio": 86.47,
+      "ts": 1796418257,
       "vencimiento": "2027-04"
     },
     {
       "ticker": "BZK27.NYM",
-      "precio": 84.32,
-      "ts": 1796381232,
+      "precio": 84.73,
+      "ts": 1796414223,
       "vencimiento": "2027-05"
     },
     {
       "ticker": "BZM27.NYM",
-      "precio": 84.33,
-      "ts": 1796364387,
+      "precio": 83.25,
+      "ts": 1796412463,
       "vencimiento": "2027-06"
     },
     {
@@ -1674,8 +1674,8 @@
     },
     {
       "ticker": "BZZ27.NYM",
-      "precio": 78.33,
-      "ts": 1796314436,
+      "precio": 76.84,
+      "ts": 1796410838,
       "vencimiento": "2027-12"
     },
     {
@@ -1704,8 +1704,8 @@
     },
     {
       "ticker": "BZZ28.NYM",
-      "precio": 72.58,
-      "ts": 1796314035,
+      "precio": 71.42,
+      "ts": 1796391927,
       "vencimiento": "2028-12"
     },
     {
