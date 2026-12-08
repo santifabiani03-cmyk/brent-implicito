@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-05T03:46:29+00:00",
+  "actualizado": "2026-12-08T07:50:45+00:00",
   "fuentes": {
     "spot": "FRED DCOILBRENTEU (EIA, Europe Brent Spot Price FOB)",
     "futuros": "ICE Brent vía Yahoo Finance (BZ=F y contratos BZ<mes><año>.NYM)"
@@ -1608,50 +1608,50 @@
   ],
   "primera_linea": {
     "ticker": "BZ=F",
-    "precio": 91.44,
-    "ts": 1796421570
+    "precio": 89.91,
+    "ts": 1796715588
   },
   "curva": [
     {
       "ticker": "BZG27.NYM",
-      "precio": 91.44,
-      "ts": 1796421570,
+      "precio": 89.91,
+      "ts": 1796715588,
       "vencimiento": "2027-02"
     },
     {
       "ticker": "BZH27.NYM",
-      "precio": 88.6,
-      "ts": 1796421597,
+      "precio": 87.68,
+      "ts": 1796715588,
       "vencimiento": "2027-03"
     },
     {
       "ticker": "BZJ27.NYM",
-      "precio": 86.47,
-      "ts": 1796418257,
+      "precio": 85.31,
+      "ts": 1796713573,
       "vencimiento": "2027-04"
     },
     {
       "ticker": "BZK27.NYM",
-      "precio": 84.73,
-      "ts": 1796414223,
+      "precio": 83.92,
+      "ts": 1796695381,
       "vencimiento": "2027-05"
     },
     {
       "ticker": "BZM27.NYM",
-      "precio": 83.25,
-      "ts": 1796412463,
+      "precio": 83.02,
+      "ts": 1796715145,
       "vencimiento": "2027-06"
     },
     {
       "ticker": "BZN27.NYM",
-      "precio": 79.11,
-      "ts": 1795493256,
+      "precio": 81.9,
+      "ts": 1796671760,
       "vencimiento": "2027-07"
     },
     {
       "ticker": "BZQ27.NYM",
-      "precio": 81.95,
-      "ts": 1796350340,
+      "precio": 81.63,
+      "ts": 1796654947,
       "vencimiento": "2027-08"
     },
     {
@@ -1674,8 +1674,8 @@
     },
     {
       "ticker": "BZZ27.NYM",
-      "precio": 76.84,
-      "ts": 1796410838,
+      "precio": 76.7,
+      "ts": 1796663289,
       "vencimiento": "2027-12"
     },
     {
@@ -1704,8 +1704,8 @@
     },
     {
       "ticker": "BZZ28.NYM",
-      "precio": 71.42,
-      "ts": 1796391927,
+      "precio": 71.72,
+      "ts": 1796661055,
       "vencimiento": "2028-12"
     },
     {
