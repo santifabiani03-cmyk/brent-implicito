@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-10T10:42:34+00:00",
+  "actualizado": "2026-12-11T11:44:12+00:00",
   "fuentes": {
     "spot": "FRED DCOILBRENTEU (EIA, Europe Brent Spot Price FOB)",
     "futuros": "ICE Brent vía Yahoo Finance (BZ=F y contratos BZ<mes><año>.NYM)"
@@ -1608,38 +1608,38 @@
   ],
   "primera_linea": {
     "ticker": "BZ=F",
-    "precio": 90.18,
-    "ts": 1796898743
+    "precio": 83.64,
+    "ts": 1796988844
   },
   "curva": [
     {
       "ticker": "BZG27.NYM",
-      "precio": 90.17,
-      "ts": 1796898760,
+      "precio": 85.31,
+      "ts": 1796988844,
       "vencimiento": "2027-02"
     },
     {
       "ticker": "BZH27.NYM",
-      "precio": 88.22,
-      "ts": 1796898741,
+      "precio": 83.65,
+      "ts": 1796988857,
       "vencimiento": "2027-03"
     },
     {
       "ticker": "BZJ27.NYM",
-      "precio": 86.78,
-      "ts": 1796897906,
+      "precio": 82.38,
+      "ts": 1796988575,
       "vencimiento": "2027-04"
     },
     {
       "ticker": "BZK27.NYM",
-      "precio": 84.8,
-      "ts": 1796844450,
+      "precio": 85.29,
+      "ts": 1796930842,
       "vencimiento": "2027-05"
     },
     {
       "ticker": "BZM27.NYM",
-      "precio": 83.55,
-      "ts": 1796868721,
+      "precio": 80.0,
+      "ts": 1796987785,
       "vencimiento": "2027-06"
     },
     {
@@ -1650,8 +1650,8 @@
     },
     {
       "ticker": "BZQ27.NYM",
-      "precio": 81.34,
-      "ts": 1796885963,
+      "precio": 79.48,
+      "ts": 1796970765,
       "vencimiento": "2027-08"
     },
     {
@@ -1674,8 +1674,8 @@
     },
     {
       "ticker": "BZZ27.NYM",
-      "precio": 77.49,
-      "ts": 1796898054,
+      "precio": 74.34,
+      "ts": 1796986769,
       "vencimiento": "2027-12"
     },
     {
@@ -1698,14 +1698,14 @@
     },
     {
       "ticker": "BZM28.NYM",
-      "precio": 73.59,
-      "ts": 1796841103,
+      "precio": 72.26,
+      "ts": 1796976005,
       "vencimiento": "2028-06"
     },
     {
       "ticker": "BZZ28.NYM",
-      "precio": 71.79,
-      "ts": 1796841109,
+      "precio": 70.66,
+      "ts": 1796979398,
       "vencimiento": "2028-12"
     },
     {
