@@ -70,3 +70,10 @@ def test_la_version_de_la_entrega_no_toca_los_datos_y_los_graficos_no_se_rompen(
 
 def test_numeros_escritos_a_mano(r):
     assert r["nums"] == [2000, 2000.5, 2000.5, 17.4, .785, -1250, 12345678, None, None, None, 5]
+
+
+def test_icono_de_la_pestana_en_el_encabezado():
+    html = (WEB / "index.html").read_text(encoding="utf-8")
+    cabeza = html[:html.index("</head>")]
+    assert "<title>Barril Bursátil</title>" in cabeza and 'href="favicon.ico"' in cabeza and 'href="favicon.svg"' in cabeza
+    assert all((WEB / a).stat().st_size > 200 for a in ("favicon.ico", "favicon.svg", "apple-touch-icon.png"))
