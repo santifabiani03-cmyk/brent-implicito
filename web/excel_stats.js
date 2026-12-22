@@ -134,8 +134,10 @@
     return [casos, reg];
   }
 
+  // Cede el control sin temporizadores: el navegador los frena a uno por segundo si la pestaña no está al frente
+  const ceder = () => new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); r(); }; c.port2.postMessage(0); });
   /* N corridas. Devuelve para cada corrida [casos, regresos] por empresa (mismo orden que emps). */
-  async function simular(emps, base, cfg, N, seed, sigue) {
+  async function simular(emps, base, cfg, N, seed, sigue, avance) {
     const rnd = rng32(seed), res = [], P = emps.map(e => new Float64Array(e.n));
     const normal = () => Math.sqrt(-2 * Math.log(1 - rnd())) * Math.cos(2 * Math.PI * rnd());
     const ini = emps.map(e => impK(e, e.kIdx[0])[0]), draw = new Int32Array(base.nCal);
@@ -149,7 +151,7 @@
         }
         return reglaSim(e, p, cfg);
       }));
-      if (c % 100 === 99) { if (sigue && !sigue()) return null; await new Promise(r => setTimeout(r)); }
+      if (c % 100 === 99) { if (avance) avance(c + 1, N); if (sigue && !sigue()) return null; await ceder(); }
     }
     return res;
   }
@@ -172,16 +174,19 @@
 
   // Especificación principal y sensibilidades de 8.3. Misma semilla en la página y en el Excel: dan los mismos números.
   const PRINCIPAL = { z: 2, plazo: 10, rec: .5 }, NSIM = 2000, NSENS = 1000, SEMILLA = 20261103, MIN_RUEDAS = 40;
+  // Ajuste de la simulación desde la página: vale hasta recargarla. Las sensibilidades usan la mitad de las corridas, como en el TIF
+  const LIMITES = { corridas: [200, 10000], semilla: [1, 2147483000] };
+  const ajuste = (corridas = NSIM, semilla = SEMILLA) => ({ corridas, semilla, nSens: Math.round(corridas * NSENS / NSIM) });
   const ESCENARIOS = [["Especificación principal (±2 desvíos, 10 ruedas, ½ d0)", PRINCIPAL], ["Banda de ±1,5 desvíos", { ...PRINCIPAL, z: 1.5 }], ["Banda de ±2,5 desvíos", { ...PRINCIPAL, z: 2.5 }],
     ["Plazo de 5 ruedas", { ...PRINCIPAL, plazo: 5 }], ["Plazo de 15 ruedas", { ...PRINCIPAL, plazo: 15 }], ["Recorrido mínimo de ⅓ d0", { ...PRINCIPAL, rec: 1 / 3 }],
     ["Recorrido mínimo de ⅔ d0", { ...PRINCIPAL, rec: 2 / 3 }], ["Ventana que reinicia con cada balance", { ...PRINCIPAL, reset: true }]];
-  async function sensibilidades(emps, base, avance, sigue) {
+  async function sensibilidades(emps, base, avance, sigue, { nSens = NSENS, semilla = SEMILLA } = {}) {
     const ids = emps.map(e => e.id), out = [];
     for (let i = 0; i < ESCENARIOS.length; i++) {
       if (avance) avance(i + 1, ESCENARIOS.length);
       const [nombre, cfg] = ESCENARIOS[i]; let cas = 0, reg = 0, cen = 0;
       emps.forEach(e => { const c = evaluar(e, cfg).casos; cas += c.length; reg += c.filter(x => x.reg === 1).length; cen += c.filter(x => x.reg === null).length; });
-      const r = await simular(emps, base, cfg, NSENS, SEMILLA + i + 1, sigue);
+      const r = await simular(emps, base, cfg, nSens, semilla + i + 1, sigue);
       if (!r) return null;
       out.push({ nombre, cas, reg, cen, prop: reg / (cas - cen), sim: r.map(c => propSim(c, emps, ids)).filter(v => v != null) });
     }
@@ -208,5 +213,5 @@
     const rho = 1 + b;
     return { b, se, rho, t: b / se, vida: rho > 0 && rho < 1 ? Math.log(.5) / Math.log(rho) : null, ac: corr(dd, dl), ruido: Math.sqrt(Math.max(0, -cov(dd, dl) * (dd.length - 1) / dd.length)), fue: media(fue), skew, kurt, sdd };
   }
-  window.BIStats = { VENTANA, PRINCIPAL, NSIM, NSENS, SEMILLA, MIN_RUEDAS, ESCENARIOS, BANDA, conWacc, conCostos, bandaDia, coef, despeje, despejeDia, plano, preparar, primaK, rangoK, impK, evaluar, calibrar, simular, sensibilidades, observado, dinamica, grupos, propSim, percentil, media, devsq, cov, corr, sd };
+  window.BIStats = { VENTANA, PRINCIPAL, NSIM, NSENS, SEMILLA, LIMITES, ajuste, MIN_RUEDAS, ESCENARIOS, BANDA, conWacc, conCostos, bandaDia, coef, despeje, despejeDia, plano, preparar, primaK, rangoK, impK, evaluar, calibrar, simular, sensibilidades, observado, dinamica, grupos, propSim, percentil, media, devsq, cov, corr, sd };
 })();

@@ -262,7 +262,7 @@
 
   async function exportar(D, opts) {
     const ExcelJS = await libreria(), S = window.BIStats;
-    const { desde, hasta, empresas, CAMPOS, avance = () => {}, percentil = 95 } = opts, Q = percentil / 100;
+    const { desde, hasta, empresas, CAMPOS, avance = () => {}, percentil = 95, simulacion = S.ajuste() } = opts, Q = percentil / 100;
     const hi = D.historia, wb = new ExcelJS.Workbook(), { despeje } = S;
     wb.creator = "Barril Bursátil — TIF Finanzas UADE"; wb.created = new Date();
     wb.calcProperties.fullCalcOnLoad = true;
@@ -280,7 +280,7 @@
     const fechas = [...new Set([...emps.flatMap(e => Object.keys(Di[e.id])), ...Object.keys(co1).filter(f => f >= desde && f <= hasta)])].sort();
 
     // --- test: especificación principal, referencia y sensibilidades (8.3)
-    const CF = S.PRINCIPAL, { NSIM, NSENS, SEMILLA } = S;
+    const CF = S.PRINCIPAL, { corridas: NSIM, nSens: NSENS, semilla: SEMILLA } = simulacion;
     emps.forEach(e => { e.ev = S.evaluar(e, CF); });
     const grupos = S.grupos(emps, D), base = S.calibrar(emps), todos = emps.map(e => e.id);
     avance("Simulando la referencia sin reversión…");
@@ -290,7 +290,7 @@
       const cfg = { ...CF, z }, cas = emps.flatMap(e => S.evaluar(e, cfg).casos).filter(c => c.reg !== null);
       bandas.push({ z, nCasos: cas.length, obs: cas.filter(c => c.reg === 1).length / cas.length, corridas: z === CF.z ? corridas : await S.simular(emps, base, cfg, NSIM, SEMILLA + 100 + k) });
     }
-    const sens = (await S.sensibilidades(emps, base, (i, n) => avance(`Sensibilidades (${i}/${n})…`))).map(x => ({ ...x, ref: S.media(x.sim), umbral: S.percentil(x.sim, Q) }));
+    const sens = (await S.sensibilidades(emps, base, (i, n) => avance(`Sensibilidades (${i}/${n})…`), null, simulacion)).map(x => ({ ...x, ref: S.media(x.sim), umbral: S.percentil(x.sim, Q) }));
     avance("Armando las hojas…");
 
     // --- Leeme

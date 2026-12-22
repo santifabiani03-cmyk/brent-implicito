@@ -30,19 +30,19 @@ a{color:var(--accent)}
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 /* header */
-header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:14px 0}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px 0}
 .brand{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;justify-content:space-between}
 .brand-l{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;min-width:0;flex:1 1 320px}
 .logo{display:flex;align-items:center;gap:10px;flex:none}
-.logo svg{width:34px;height:55px;display:block;flex:none}
+.logo svg{width:24px;height:39px;display:block;flex:none}
 .logo .gota{fill:var(--ink)} .logo .cot{stroke:var(--bg)}
-.brand h1{font:700 23px/1.06 "Space Grotesk",var(--f-disp);letter-spacing:-.01em;text-wrap:initial}
+.brand h1{font:700 19px/1.06 "Space Grotesk",var(--f-disp);letter-spacing:-.01em;text-wrap:initial}
 .brand h1 span{display:block}
 .brand-txt{flex:1 1 300px;min-width:0;border-left:1px solid var(--line);padding-left:18px}
 .brand p{margin:0;color:var(--muted);font-size:13px;line-height:1.4}
 .brand p.tif{color:var(--ink);font-weight:500}
 @media (max-width:720px){header.top{position:static}.brand-txt{flex-basis:100%;border-left:0;padding-left:0}}
-nav.tabs{display:flex;gap:4px;margin-top:12px;overflow-x:auto}
+nav.tabs{display:flex;gap:4px;margin-top:6px;overflow-x:auto}
 nav.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:8px 12px;cursor:pointer;color:var(--muted);font-weight:600;white-space:nowrap}
 nav.tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--accent)}
 main{padding-top:24px;display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
@@ -195,6 +195,46 @@ dialog#supuestos{width:min(820px,calc(100vw - 32px));max-height:calc(100vh - 48p
 .filtros{display:flex;flex-wrap:wrap;gap:6px}
 .filtros button{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:4px 10px;font-size:12px;cursor:pointer}
 .filtros button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hchart .r-et,.r-graf .r-et{fill:var(--ink);font-weight:600}
+:root{--barra:#B4C0BC}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--barra:#4A5B56}}
+:root[data-theme="dark"]{--barra:#4A5B56}
+.r-dos{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;margin-top:20px}
+@media (max-width:900px){.r-dos{grid-template-columns:minmax(0,1fr)}}
+.r-tit{display:flex;align-items:center;gap:8px;position:relative}
+.r-tit h3{font-size:16px}
+.r-graf{position:relative}
+#r-grupos svg,#r-histo svg{min-width:0}
+@media (max-width:600px){#r-histo text{font-size:18px}#r-grupos text{font-size:14.5px}}
+#r-histo:empty{aspect-ratio:640/300}#r-grupos:empty{aspect-ratio:520/310}#r-casos:empty{aspect-ratio:1000/340}
+.r-fila,.r-caso{cursor:pointer}.r-fondo{fill:transparent}
+.r-fila:hover .r-fondo{fill:var(--soft)}.r-fila[aria-pressed="true"] .r-fondo{fill:var(--accent-soft)}
+.r-graf .r-nom{fill:var(--ink)}
+.r-fila:focus-visible{outline:none}.r-fila:focus-visible .r-fondo{stroke:var(--accent);stroke-width:2}
+.r-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:start;gap:8px 16px}
+.r-estado{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.chip.aviso{background:var(--crude-soft);color:var(--ink)}
+.r-lect{font:600 21px/1.35 var(--f-disp);margin:10px 0 0;max-width:62ch;text-wrap:pretty}
+.calculando .kpis,.calculando .r-graf{opacity:.4}
+.r-ley{display:flex;flex-wrap:wrap;gap:4px 16px;margin:6px 0 0;padding:0;list-style:none;font-size:12px;color:var(--muted)}
+.r-ley li{display:inline-flex;align-items:center;gap:6px}.r-ley svg{width:14px;height:14px;flex:none}
+.tip-libre{position:fixed;pointer-events:none;z-index:20;max-width:280px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:7px 10px;font-size:12.5px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.14)}
+.b-ajuste{display:inline-grid;place-items:center;width:28px;height:28px;padding:0;border:1px solid transparent;border-radius:4px;background:none;color:var(--muted);cursor:pointer}
+.b-ajuste:hover,.b-ajuste[aria-expanded="true"]{color:var(--ink);border-color:var(--line);background:var(--soft)}
+.b-ajuste svg{width:16px;height:16px}
+.b-ajuste.cambiado{color:var(--crude);border-color:var(--crude)}
+.ajuste{position:absolute;z-index:6;top:34px;left:0;width:min(330px,calc(100vw - 72px));background:var(--surface);border:1px solid var(--line);border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.16);padding:14px;display:grid;gap:10px}
+.ajuste label{display:grid;grid-template-columns:1fr 130px;align-items:center;gap:10px;font-weight:600;font-size:14px}
+.ajuste input{padding:6px 8px;border:1px solid var(--line);border-radius:4px;background:var(--bg);font:14px var(--f-mono);text-align:right;width:100%}
+.ajuste input[aria-invalid="true"],td input.mal{border-color:var(--bad)}
+.ajuste p{margin:0}
+.error{color:var(--bad);font-size:12.5px}
+.leido{display:block;font-size:11.5px;color:var(--muted);text-align:right;margin-top:2px;max-width:150px}
+.leido.error{color:var(--bad)}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ctrl input,.ctrl select{max-width:100%}
+.ctrl label{min-width:0}
+details.xdet>.tbl,details.xdet>p.sub{margin-top:10px}
 </style>
 
 <header class="top"><div class="wrap">
@@ -207,15 +247,14 @@ dialog#supuestos{width:min(820px,calc(100vw - 32px));max-height:calc(100vh - 48p
       <div class="brand-txt">
         <p class="tif">Trabajo de Investigación Final de estudiantes de la Licenciatura en Finanzas · UADE · 2C2026</p>
         <p>Gastón Latigano · Santiago Fabiani · Mateo Murray · Nicolás Ramirez Silva</p>
-        <p>Qué precio del Brent está pagando el mercado en seis petroleras</p>
       </div>
     </div>
-    <div class="hdr-btns"><button class="btn-notas" id="b-sup" aria-haspopup="dialog">Supuestos del modelo</button>
-<button class="btn-notas" id="b-notas" aria-haspopup="dialog">Estado y pendientes <span class="badge" id="n-pend">—</span></button></div>
+    <div class="hdr-btns"><button class="btn-notas" id="b-sup" aria-haspopup="dialog">Supuestos del modelo</button></div>
   </div>
   <nav class="tabs" role="tablist">
-    <button role="tab" id="tab-panel" aria-selected="true" data-tab="panel">Panel</button>
+    <button role="tab" id="tab-resultado" aria-selected="true" data-tab="resultado">Resultado</button>
     <button role="tab" id="tab-serie" aria-selected="false" data-tab="serie">Serie histórica</button>
+    <button role="tab" id="tab-hoy" aria-selected="false" data-tab="hoy">Hoy</button>
     <button role="tab" id="tab-empresa" aria-selected="false" data-tab="empresa">Empresa</button>
     <button role="tab" id="tab-como" aria-selected="false" data-tab="como">Cómo funciona</button>
     <button role="tab" id="tab-fuentes" aria-selected="false" data-tab="fuentes">Datos y fuentes</button>
@@ -223,15 +262,79 @@ dialog#supuestos{width:min(820px,calc(100vw - 32px));max-height:calc(100vh - 48p
 </div></header>
 
 <main class="wrap">
-  <section role="tabpanel" id="panel">
-    <div class="tape" id="tape"></div>
-    <div class="banner" id="estado-banner"></div>
-    <div class="panel">
-      <h2>Los seis implícitos contra la curva</h2>
-      <p class="sub">Cada marca es el Brent que iguala la valuación de la empresa con su capitalización. La línea es la curva de futuros ICE Brent; el punto, el spot.</p>
-      <div class="chart" id="rail"></div>
+  <section role="tabpanel" id="resultado">
+    <div class="panel" id="x-panel">
+      <div class="r-cab"><span class="lbl">Prueba de la hipótesis</span><div class="r-estado"><span class="chip" id="x-chip"></span><button class="btn" id="x-tesis" type="button" hidden>Volver a la configuración de la tesis</button></div></div>
+      <h2>¿Los desvíos amplios de la prima son transitorios?</h2>
+      <p class="r-lect" id="x-lect" aria-live="polite"></p>
+      <div class="kpis" id="x-kpis"></div>
+      <details class="xdet" id="x-muestra"><summary>Cambiar la muestra: <span id="x-resumen"></span></summary>
+        <div class="ctrl" style="margin-top:12px">
+          <label class="lbl" for="x-desde">Desde <input type="date" id="x-desde"></label>
+          <label class="lbl" for="x-hasta">Hasta <input type="date" id="x-hasta"></label>
+          <div class="btns"><button class="btn" id="x-tif" type="button">Ventana de la tesis</button><button class="btn" id="x-usar" type="button">Usar el rango de Serie histórica</button></div>
+          <label class="lbl" for="x-pct">Percentil del umbral <input type="number" id="x-pct" min="50" max="99.9" step="0.5" value="95"></label>
+          <label class="lbl" for="x-ver">Otros costos de YPF y Petrobras <select id="x-ver"><option value="entrega">Los del TIF entregado (17/11)</option><option value="corregida">Corregidos después (18/11)</option></select></label>
+        </div>
+        <div class="chips-sel" id="x-emp" aria-label="Empresas a incluir"></div>
+      </details>
+      <div class="r-dos">
+        <div>
+          <div class="r-tit"><h3>Referencia simulada sin reversión</h3>
+            <button class="b-ajuste" id="b-ajuste" type="button" aria-expanded="false" aria-controls="ajuste" aria-label="Ajustar semilla y cantidad de corridas" title="Ajustar semilla y corridas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button>
+            <form class="ajuste" id="ajuste" hidden novalidate>
+              <label for="a-corridas">Corridas <input id="a-corridas" inputmode="numeric" autocomplete="off"></label>
+              <label for="a-semilla">Semilla <input id="a-semilla" inputmode="numeric" autocomplete="off"></label>
+              <p class="error" id="a-error" role="alert" hidden></p>
+              <p class="note">La semilla fija los números al azar: con la misma, el resultado se repite. Más corridas dan un umbral más estable y tardan más. Al recargar la página vuelven los valores del TIF.</p>
+              <div class="btns"><button class="btn primary" type="submit">Simular</button><button class="btn" type="button" id="a-otra">Otra semilla al azar</button><button class="btn" type="button" id="a-default">Valores del TIF</button></div>
+            </form></div>
+          <p class="sub" id="r-histo-sub"></p>
+          <div class="chart r-graf" id="r-histo"></div>
+        </div>
+        <div>
+          <div class="r-tit" style="min-height:28px"><h3>Regreso por grupo, frente a su umbral</h3></div>
+          <p class="sub">Tocá un grupo para ver su simulación. Por empresa hay pocos casos: el contraste es el total.</p>
+          <div class="chart r-graf" id="r-grupos"></div>
+          <ul class="r-ley"><li><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="5" fill="var(--crude)"/></svg>Observado, supera</li><li><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="4.5" fill="none" stroke="var(--crude)" stroke-width="2"/></svg>Observado, iguala o no supera</li><li><svg viewBox="0 0 14 14"><path d="M7 1v12" stroke="var(--ink)" stroke-width="2.5"/></svg>Umbral</li><li><svg viewBox="0 0 14 14"><path d="M7 3v8" stroke="var(--muted)" stroke-width="1.5"/></svg>Media sin reversión</li></ul>
+        </div>
+      </div>
+      <details class="xdet"><summary>Tabla completa por grupo</summary><div class="tbl"><table id="x-tabla"></table></div></details>
+      <details class="xdet"><summary>Sensibilidades</summary><p class="sub" id="x-sens-sub"></p><div class="tbl"><table id="x-sens"></table></div></details>
+      <details class="xdet"><summary>Dinámica de la prima con un mismo balance</summary><p class="sub">Evidencia complementaria. Un ρ cercano a 1 y una vida media larga indican una prima persistente en nivel, aunque los desvíos respecto de la banda móvil regresen.</p><div class="tbl"><table id="x-din"></table></div></details>
+      <details class="xdet"><summary>Cómo se calcula y qué limitaciones tiene</summary>
+        <ul>
+          <li><b>Prima:</b> Brent implícito con el último balance publicado menos el primer futuro de Brent, en USD/bbl.</li>
+          <li><b>Rango habitual:</b> media de las 20 ruedas previas ± 2 desvíos estándar, recalculada con los parámetros del balance vigente.</li>
+          <li><b>Desvío amplio (caso):</b> primera rueda fuera del rango; las ruedas consecutivas fuera forman un solo caso, con su distancia inicial d0 a la media.</li>
+          <li><b>Regreso:</b> en alguna de las 10 ruedas siguientes, con el balance del día del desvío, la prima vuelve al rango vigente o lo cruza y recorre hacia la media al menos ½ d0. Si no regresó y faltan ruedas para completar el plazo, el caso queda censurado y no entra en el denominador.</li>
+          <li><b>Referencia:</b> <span id="x-nsim"></span> corridas de la misma regla sobre una prima sin reversión: CO1 observado menos un implícito que cambia con β·ΔCO1 más residuos remuestreados por fecha y en conjunto entre empresas (conserva volatilidad y correlación), más ruido de cierre medido con la autocovarianza de esos residuos.</li>
+          <li><b>Umbral:</b> el análisis usa P95; el percentil se puede cambiar arriba para ver cuánto depende el resultado de esa elección.</li>
+          <li><b>Convenciones (8.3.2):</b> la ventana de 20 ruedas no incluye la del día y el rango sigue moviéndose durante la evaluación. Los casos cuyo plazo atraviesa la publicación de un balance se informan también por separado.</li>
+          <li><b>Limitaciones:</b> el CO1 de Bloomberg es el cierre del día, no el precio a la hora de cierre de cada acción; falta el control con CO12. El riesgo país de Argentina es el EMBI de ArgentinaDatos y el de Brasil, el CDS de Bloomberg: son medidas parecidas pero no iguales.</li>
+        </ul>
+      </details>
     </div>
-    <div class="cards" id="cards"></div>
+    <div class="panel">
+      <h2>La prima de cada empresa y sus desvíos amplios</h2>
+      <p class="sub">La línea es la prima; la franja, su rango habitual (media de 20 ruedas ± 2 desvíos). Cada marca es la primera rueda fuera del rango. Tocá una para ver cuánto tardó en regresar.</p>
+      <div class="chips-sel" id="r-emp" aria-label="Empresa del gráfico"></div>
+      <div class="chart r-graf" id="r-casos"></div>
+      <ul class="r-ley"><li><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="5" fill="var(--ok)"/></svg>Regresa en 10 ruedas</li><li><svg viewBox="0 0 14 14"><path d="M2 2l10 10m0-10L2 12" stroke="var(--bad)" stroke-width="2.5"/></svg>No regresa</li><li><svg viewBox="0 0 14 14"><path d="M7 0v14" stroke="var(--muted)" stroke-dasharray="1 3"/></svg>Entra un balance nuevo</li></ul>
+      <p class="note" id="r-caso" aria-live="polite"></p>
+      <details class="xdet"><summary>Lista de desvíos de la empresa</summary><div class="tbl"><table id="r-lista"></table></div></details>
+    </div>
+    <div class="panel">
+      <h2>¿Cuánto informa el nivel de la prima?</h2>
+      <p class="sub">La prima se lee como información del mercado solo cuando el CO1 queda fuera de la banda de sensibilidad (costo de capital ±1 punto y costos ±10 %). La banda no cubre el sesgo de especificación, así que estar fuera es necesario pero no suficiente.</p>
+      <div class="tbl"><table id="r-banda"></table></div>
+      <p class="note" id="r-banda-nota"></p>
+    </div>
+    <div class="panel">
+      <h2>Descargar en Excel</h2>
+      <p class="sub">Baja con la muestra, el percentil, la semilla y las corridas elegidas arriba: dashboard con gráficos, la prueba con sus fórmulas y una hoja por empresa con el despeje y la serie diaria. Necesita conexión a internet.</p>
+      <div class="xrow"><button class="btn primary" id="x-bajar" type="button">Descargar Excel (.xlsx)</button><span class="note" id="x-estado" role="status"></span></div>
+    </div>
   </section>
 
   <section role="tabpanel" id="serie" hidden>
@@ -246,45 +349,12 @@ dialog#supuestos{width:min(820px,calc(100vw - 32px));max-height:calc(100vh - 48p
           <select id="h-ref"><option value="brent_1l">CO1: primer futuro (Bloomberg)</option><option value="brent_spot">Spot Dated (FRED), solo comparación</option></select></label>
         <label class="lbl" for="h-vista">Ver
           <select id="h-vista"><option value="implicito">Brent implícito</option><option value="prima">Prima (implícito − referencia)</option></select></label>
+        <label class="lbl" for="h-ver">Otros costos de YPF y Petrobras <select id="h-ver"><option value="entrega">Los del TIF entregado (17/11)</option><option value="corregida">Corregidos después (18/11)</option></select></label>
       </div>
       <div class="chips-sel" id="h-emp"></div>
       <div class="chart hchart" id="h-chart"><div class="tip" id="h-tip" hidden></div></div>
+      <p class="note" id="h-ver-nota"></p>
       <p class="note" id="h-nota"></p>
-    </div>
-    <div class="panel" id="x-panel">
-      <h2>Prueba de la hipótesis: ¿los desvíos amplios de la prima son transitorios?</h2>
-      <p class="sub">La proporción de desvíos amplios que regresa a su rango habitual en el corto plazo debería superar el umbral de una referencia simulada sin reversión. Es una comparación descriptiva con una referencia, no una prueba de significación. Elegí rango, empresas y percentil del umbral: el Excel baja con la misma selección.</p>
-      <div class="ctrl">
-        <label class="lbl" for="x-desde">Desde <input type="date" id="x-desde"></label>
-        <label class="lbl" for="x-hasta">Hasta <input type="date" id="x-hasta"></label>
-        <div class="btns"><button class="btn" id="x-tif" type="button">Ventana de la tesis</button><button class="btn" id="x-usar" type="button">Usar el rango del gráfico</button></div>
-        <label class="lbl" for="x-pct">Percentil del umbral <input type="number" id="x-pct" min="50" max="99.9" step="0.5" value="95"></label>
-      </div>
-      <div class="chips-sel" id="x-emp" aria-label="Empresas a incluir"></div>
-      <div class="kpis" id="x-kpis" aria-live="polite"></div>
-      <p class="xlect" id="x-lect"></p>
-      <div class="tbl"><table id="x-tabla"></table></div>
-      <h3 class="xsub">Sensibilidades</h3>
-      <p class="sub">Cada fila recalcula los casos y la referencia con un parámetro distinto.</p>
-      <div class="tbl"><table id="x-sens"></table></div>
-      <h3 class="xsub">Dinámica de la prima con un mismo balance</h3>
-      <p class="sub">Evidencia complementaria. Un ρ cercano a 1 y una vida media larga indican una prima persistente en nivel, aunque los desvíos respecto de la banda móvil regresen.</p>
-      <div class="tbl"><table id="x-din"></table></div>
-      <details class="xdet"><summary>Cómo se calcula y qué falta definir</summary>
-        <ul>
-          <li><b>Prima:</b> Brent implícito con el último balance publicado menos el primer futuro de Brent, en USD/bbl.</li>
-          <li><b>Rango habitual:</b> media de las 20 ruedas previas ± 2 desvíos estándar, recalculada con los parámetros del balance vigente.</li>
-          <li><b>Desvío amplio (caso):</b> primera rueda fuera del rango; las ruedas consecutivas fuera forman un solo caso, con su distancia inicial d0 a la media.</li>
-          <li><b>Regreso:</b> en alguna de las 10 ruedas siguientes, con el balance del día del desvío, la prima vuelve al rango vigente o lo cruza y recorre hacia la media al menos ½ d0. Si no regresó y faltan ruedas para completar el plazo, el caso queda censurado y no entra en el denominador.</li>
-          <li><b>Referencia:</b> <span id="x-nsim"></span> corridas de la misma regla sobre una prima sin reversión: CO1 observado menos un implícito que cambia con β·ΔCO1 más residuos remuestreados por fecha y en conjunto entre empresas (conserva volatilidad y correlación), más ruido de cierre medido con la autocovarianza de esos residuos.</li>
-          <li><b>Umbral:</b> el análisis usa P95 (decisión del grupo); el percentil se puede cambiar arriba para ver cuánto depende el resultado de esa elección.</li>
-          <li><b>A confirmar por el grupo:</b> que la ventana excluya el día del desvío y que el rango siga moviéndose durante la evaluación.</li>
-          <li><b>Limitaciones:</b> el CO1 de Bloomberg es el cierre del día, no el precio a la hora de cierre de cada acción; falta el control con CO12. El riesgo país de Argentina es el EMBI de ArgentinaDatos y el de Brasil, el CDS de Bloomberg: son medidas parecidas pero no iguales.</li>
-        </ul>
-      </details>
-      <h3 class="xsub">Descargar en Excel</h3>
-      <p class="sub">Dashboard con gráficos conectados a las celdas, esta prueba con sus fórmulas, una hoja por empresa con el despeje y el Brent implícito diario con el CO1.</p>
-      <div class="xrow"><button class="btn primary" id="x-bajar" type="button">Descargar Excel (.xlsx)</button><span class="note" id="x-estado" role="status"></span></div>
     </div>
     <div class="panel">
       <h2>Prima de Brent implícito: signo, magnitud y variabilidad</h2>
@@ -303,15 +373,27 @@ dialog#supuestos{width:min(820px,calc(100vw - 32px));max-height:calc(100vh - 48p
     </div>
   </section>
 
+  <section role="tabpanel" id="hoy" hidden>
+    <div class="tape" id="tape"></div>
+    <div class="banner" id="estado-banner"></div>
+    <div class="panel">
+      <h2>Los seis implícitos contra la curva</h2>
+      <p class="sub">Cada marca es el Brent que iguala la valuación de la empresa con su capitalización. La línea es la curva de futuros ICE Brent; el punto, el spot. Son datos de hoy: los resultados del TIF están en la pestaña Resultado.</p>
+      <div class="chart" id="rail"></div>
+      <p class="note" id="rail-nota"></p>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+
   <section role="tabpanel" id="empresa" hidden>
     <div class="sel" id="sel"></div>
     <div class="two">
       <div class="panel prose" id="ficha"></div>
-      <div class="panel" id="resultado"></div>
+      <div class="panel" id="e-res"></div>
     </div>
     <div class="panel">
       <h2>Inputs del modelo</h2>
-      <p class="sub">Se completan solos desde el último balance cuando hay fuente automática (yfinance, SEC, CVM, Secretaría de Energía); los que no tienen API salen del último reporte citado. Cualquier campo se puede pisar para simular: cambia de color y el resultado se recalcula al instante. Para que un cambio quede fijo, se carga en <span class="mono">inputs/operativos.csv</span>.</p>
+      <p class="sub">Se completan solos desde el último balance cuando hay fuente automática (yfinance, SEC, CVM, Secretaría de Energía); los que no tienen API salen del último reporte citado. Cualquier campo se puede pisar para simular: cambia de color y el resultado se recalcula al instante. Usá coma para los decimales (2.000,5). Los cambios se mantienen al pasar de una empresa a otra y se borran al recargar la página.</p>
       <div class="btns" style="margin-bottom:12px">
         <button class="btn" id="b-reset">Volver a los datos cargados</button>
         <button class="btn danger" id="b-sint">Probar con caso sintético</button>
@@ -336,7 +418,7 @@ dialog#supuestos{width:min(820px,calc(100vw - 32px));max-height:calc(100vh - 48p
       <p><b>Refinación:</b> EBITDA de 12 meses de los segmentos no-upstream × (1 − impuesto) × factor de descuento, con el mismo WACC y el mismo horizonte que el upstream. No usa múltiplos ni valor terminal (7.4). El capex y el SG&amp;A consolidados ya se cargan al flujo del upstream.</p>
       <p><b>Riesgo país:</b> diferencial soberano de cada rueda dentro del WACC (7.4 y 8.2). Argentina: EMBI (ArgentinaDatos), porque el CDS de la terminal trae saltos y un hueco de cinco meses. Brasil: CDS a 5 años (Bloomberg). Norteamérica: 0. La prima de mercado sigue siendo la de Damodaran, fija por balance.</p>
       <p><b>Prima de Brent implícito:</b> diferencia diaria, en USD/bbl, entre el implícito y el CO1. Es positiva si la cotización incorpora un barril más caro que el de futuros y negativa si lo incorpora más barato.</p>
-      <p><b>Modo proyección:</b> la misma cadena hacia adelante. Fijás un Brent y ves a qué precio debería cotizar la acción.</p>
+      <p><b>Modo proyección:</b> la misma cadena hacia adelante. Fijás un Brent y ves qué precio por acción da el modelo. No es una recomendación ni un pronóstico.</p>
       <p><b>Banda (8.3):</b> el implícito se recalcula con el costo de capital ±1 punto porcentual y los costos (lifting y otros) ±10 %, de a un supuesto por vez. Son supuestos preliminares: cubren la incertidumbre de los parámetros, no el sesgo de especificación del método.</p>
       <p class="note">Qué queda afuera: eventos posteriores al balance (litigios, cambios de management, regulación no anticipada). Si una empresa da un implícito raro, la primera hipótesis es un evento que el modelo no ve, no que el mercado se equivocó con el petróleo.</p>
     </div>
@@ -349,14 +431,14 @@ dialog#supuestos{width:min(820px,calc(100vw - 32px));max-height:calc(100vh - 48p
   </section>
 
   <section role="tabpanel" id="fuentes" hidden>
-    <div class="panel"><h2>Estado de las fuentes</h2><p class="sub" id="gen"></p><div class="tbl"><table id="t-fuentes"></table></div></div>
+    <div class="panel"><div class="r-cab"><h2>Estado de las fuentes</h2><button class="btn" id="b-notas" aria-haspopup="dialog">Notas internas del equipo</button></div><p class="sub" id="gen"></p><div class="tbl"><table id="t-fuentes"></table></div></div>
     <div class="panel"><h2>Documentos leídos en EDGAR</h2><p class="sub">Último reporte de resultados de cada empresa. Si un patrón no encuentra un dato (porque cambió el formato del reporte), queda listado acá y el campo pasa al siguiente nivel de fuente.</p><div class="tbl"><table id="t-edgar"></table></div></div>
     <div class="panel"><h2>Datos de balance tomados automáticamente</h2><p class="sub">Deuda neta = deuda financiera − caja e inversiones corrientes. Hay que verificarla contra el filing antes de usarla en el TIF.</p><div class="tbl"><table id="t-fund"></table></div></div>
     <div class="banner warn"><strong>Bloomberg.</strong> Es la fuente principal del TIF (8.1). Los estados contables y el CO1 histórico ya salen de la terminal; el CO1 posterior a la última exportación y las cotizaciones de esta página siguen en Yahoo Finance. Los resultados de la entrega final tienen que correrse con las cotizaciones de Bloomberg.</div>
   </section>
 </main>
 <dialog id="notas" aria-labelledby="notas-t">
-  <div class="dlg-head"><h2 id="notas-t">Estado y pendientes</h2><button class="btn" id="b-cerrar" aria-label="Cerrar">Cerrar</button></div>
+  <div class="dlg-head"><h2 id="notas-t">Notas internas del equipo</h2><button class="btn" id="b-cerrar" aria-label="Cerrar">Cerrar</button></div>
   <p class="note" id="notas-fecha"></p>
   <nav class="dlg-tabs" role="tablist">
     <button role="tab" aria-selected="true" data-n="n-imp" id="nt-imp">Importante</button>
@@ -604,8 +686,10 @@ dialog#supuestos{width:min(820px,calc(100vw - 32px));max-height:calc(100vh - 48p
     return [casos, reg];
   }
 
+  // Cede el control sin temporizadores: el navegador los frena a uno por segundo si la pestaña no está al frente
+  const ceder = () => new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); r(); }; c.port2.postMessage(0); });
   /* N corridas. Devuelve para cada corrida [casos, regresos] por empresa (mismo orden que emps). */
-  async function simular(emps, base, cfg, N, seed, sigue) {
+  async function simular(emps, base, cfg, N, seed, sigue, avance) {
     const rnd = rng32(seed), res = [], P = emps.map(e => new Float64Array(e.n));
     const normal = () => Math.sqrt(-2 * Math.log(1 - rnd())) * Math.cos(2 * Math.PI * rnd());
     const ini = emps.map(e => impK(e, e.kIdx[0])[0]), draw = new Int32Array(base.nCal);
@@ -619,7 +703,7 @@ dialog#supuestos{width:min(820px,calc(100vw - 32px));max-height:calc(100vh - 48p
         }
         return reglaSim(e, p, cfg);
       }));
-      if (c % 100 === 99) { if (sigue && !sigue()) return null; await new Promise(r => setTimeout(r)); }
+      if (c % 100 === 99) { if (avance) avance(c + 1, N); if (sigue && !sigue()) return null; await ceder(); }
     }
     return res;
   }
@@ -642,16 +726,19 @@ dialog#supuestos{width:min(820px,calc(100vw - 32px));max-height:calc(100vh - 48p
 
   // Especificación principal y sensibilidades de 8.3. Misma semilla en la página y en el Excel: dan los mismos números.
   const PRINCIPAL = { z: 2, plazo: 10, rec: .5 }, NSIM = 2000, NSENS = 1000, SEMILLA = 20261103, MIN_RUEDAS = 40;
+  // Ajuste de la simulación desde la página: vale hasta recargarla. Las sensibilidades usan la mitad de las corridas, como en el TIF
+  const LIMITES = { corridas: [200, 10000], semilla: [1, 2147483000] };
+  const ajuste = (corridas = NSIM, semilla = SEMILLA) => ({ corridas, semilla, nSens: Math.round(corridas * NSENS / NSIM) });
   const ESCENARIOS = [["Especificación principal (±2 desvíos, 10 ruedas, ½ d0)", PRINCIPAL], ["Banda de ±1,5 desvíos", { ...PRINCIPAL, z: 1.5 }], ["Banda de ±2,5 desvíos", { ...PRINCIPAL, z: 2.5 }],
     ["Plazo de 5 ruedas", { ...PRINCIPAL, plazo: 5 }], ["Plazo de 15 ruedas", { ...PRINCIPAL, plazo: 15 }], ["Recorrido mínimo de ⅓ d0", { ...PRINCIPAL, rec: 1 / 3 }],
     ["Recorrido mínimo de ⅔ d0", { ...PRINCIPAL, rec: 2 / 3 }], ["Ventana que reinicia con cada balance", { ...PRINCIPAL, reset: true }]];
-  async function sensibilidades(emps, base, avance, sigue) {
+  async function sensibilidades(emps, base, avance, sigue, { nSens = NSENS, semilla = SEMILLA } = {}) {
     const ids = emps.map(e => e.id), out = [];
     for (let i = 0; i < ESCENARIOS.length; i++) {
       if (avance) avance(i + 1, ESCENARIOS.length);
       const [nombre, cfg] = ESCENARIOS[i]; let cas = 0, reg = 0, cen = 0;
       emps.forEach(e => { const c = evaluar(e, cfg).casos; cas += c.length; reg += c.filter(x => x.reg === 1).length; cen += c.filter(x => x.reg === null).length; });
-      const r = await simular(emps, base, cfg, NSENS, SEMILLA + i + 1, sigue);
+      const r = await simular(emps, base, cfg, nSens, semilla + i + 1, sigue);
       if (!r) return null;
       out.push({ nombre, cas, reg, cen, prop: reg / (cas - cen), sim: r.map(c => propSim(c, emps, ids)).filter(v => v != null) });
     }
@@ -678,7 +765,155 @@ dialog#supuestos{width:min(820px,calc(100vw - 32px));max-height:calc(100vh - 48p
     const rho = 1 + b;
     return { b, se, rho, t: b / se, vida: rho > 0 && rho < 1 ? Math.log(.5) / Math.log(rho) : null, ac: corr(dd, dl), ruido: Math.sqrt(Math.max(0, -cov(dd, dl) * (dd.length - 1) / dd.length)), fue: media(fue), skew, kurt, sdd };
   }
-  window.BIStats = { VENTANA, PRINCIPAL, NSIM, NSENS, SEMILLA, MIN_RUEDAS, ESCENARIOS, BANDA, conWacc, conCostos, bandaDia, coef, despeje, despejeDia, plano, preparar, primaK, rangoK, impK, evaluar, calibrar, simular, sensibilidades, observado, dinamica, grupos, propSim, percentil, media, devsq, cov, corr, sd };
+  window.BIStats = { VENTANA, PRINCIPAL, NSIM, NSENS, SEMILLA, LIMITES, ajuste, MIN_RUEDAS, ESCENARIOS, BANDA, conWacc, conCostos, bandaDia, coef, despeje, despejeDia, plano, preparar, primaK, rangoK, impK, evaluar, calibrar, simular, sensibilidades, observado, dinamica, grupos, propSim, percentil, media, devsq, cov, corr, sd };
+})();
+
+/* Versión de la entrega del TIF (17/11/2026). Un día después se corrigieron los otros costos de YPF y Petrobras (commit 2a13bad): sacarles los
+   gastos comerciales del downstream baja el nivel de sus implícitos. Es el único insumo que cambió dentro de la ventana de la tesis.
+   aplicar() rehace la serie de esas dos empresas con los costos de la entrega, para que la página muestre los números del documento. */
+(function () {
+  const OTROS_COSTOS = {   // USD/boe por balance, de web/data.json en 2a13bad~1
+    YPF: { "2023-12-31": 8.133562, "2024-03-31": 7.951966, "2024-06-30": 15.292488, "2024-09-30": 14.206168, "2024-12-31": 14.719581, "2025-03-31": 14.490129, "2025-06-30": 14.409041, "2025-09-30": 14.65447, "2025-12-31": 15.489558, "2026-03-31": 14.570124, "2026-06-30": 14.961803, "2026-09-30": 14.038521 },
+    PBR: { "2024-03-31": 6.230738, "2024-06-30": 6.581484, "2024-09-30": 5.693573, "2024-12-31": 5.418874, "2025-03-31": 5.316291, "2025-06-30": 5.790566, "2025-09-30": 5.542398, "2025-12-31": 5.686112, "2026-03-31": 5.968619, "2026-06-30": 6.632877, "2026-09-30": 6.632877 }
+  };
+  const r2 = v => Math.round(v * 100) / 100;
+  let memo = null;
+  function aplicar(D) {
+    if (memo && memo.de === D) return memo.D;
+    const S = window.BIStats, h = D.historia, calibraciones = { ...h.calibraciones }, series = { ...h.series };
+    Object.entries(OTROS_COSTOS).forEach(([id, costos]) => {
+      if (!series[id] || !calibraciones[id]) return;
+      calibraciones[id] = calibraciones[id].map(k => costos[k.periodo] == null || !k.inputs.otros_costos_usd_boe ? k
+        : { ...k, inputs: { ...k.inputs, otros_costos_usd_boe: [costos[k.periodo], ...k.inputs.otros_costos_usd_boe.slice(1)] } });
+      const s = series[id], x = Object.fromEntries(calibraciones[id].filter(k => !k.faltan.length).map(k => [k.periodo, S.plano(k)]));
+      const filas = s.fecha.map((f, i) => {
+        const p = x[s.periodos[s.cal_idx[i]]], cap = s.cap_musd[i];
+        if (!p || cap == null || s.implicito[i] == null) return [s.implicito[i], s.banda_min[i], s.banda_max[i]];
+        const b = S.bandaDia(p, s.crp[i], cap);
+        return [r2(S.despejeDia(p, s.crp[i], cap)), r2(b.min), r2(b.max)];
+      });
+      series[id] = { ...s, implicito: filas.map(f => f[0]), banda_min: filas.map(f => f[1]), banda_max: filas.map(f => f[2]) };
+    });
+    memo = { de: D, D: { ...D, historia: { ...h, calibraciones, series } } };
+    return memo.D;
+  }
+  window.BIEntrega = { aplicar, EMPRESAS: Object.keys(OTROS_COSTOS) };
+})();
+
+/* Pestaña Resultado: cálculos de las Tablas 3 y 6 del TIF y gráficos (histograma de la referencia, regreso por grupo, prima con sus casos).
+   Las funciones devuelven datos o SVG en texto; app.js los pone en la página. */
+(function () {
+  const fmt = (v, d = 1) => v == null || isNaN(v) ? "—" : Number(v).toLocaleString("es-AR", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const pc = v => v == null ? "—" : fmt(v * 100) + " %";
+  const sg = (v, d = 1) => v == null || isNaN(v) ? "—" : (v >= 0 ? "+" : "−") + fmt(Math.abs(v), d);
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const dia = f => f.slice(8, 10) + "/" + f.slice(5, 7) + "/" + f.slice(0, 4);
+  // Números escritos a mano, como se usan en la Argentina: coma decimal y punto de miles. "2.000" es dos mil; "0.785" y "17.4" se aceptan como decimales
+  function leerNum(texto) {
+    const s = String(texto).replace(/\s/g, "").replace("−", "-");
+    if (/^-?[1-9]\d{0,2}(\.\d{3})+(,\d+)?$/.test(s)) return +s.replace(/\./g, "").replace(",", ".");
+    return /^-?(\d+([.,]\d*)?|[.,]\d+)$/.test(s) ? +s.replace(",", ".") : NaN;
+  }
+  const EPS = 1e-9;
+  // Frente al umbral (Tabla 7): supera, iguala o no supera
+  const frente = (obs, u) => obs == null || u == null ? null : Math.abs(obs - u) < EPS ? "iguala" : obs > u ? "supera" : "no";
+  const superadas = (sim, obs) => obs == null || !sim.length ? null : sim.filter(v => v < obs - EPS).length / sim.length;
+
+  /* Tablas 3 y 6: prima media, 1/A y ruedas con el CO1 fuera de la banda, por empresa y por grupo. */
+  function porEmpresa(emps) {
+    const S = window.BIStats;
+    return emps.map(e => {
+      const usados = new Set(), r = { id: e.id, ruedas: 0, dentro: 0 };
+      let ancho = 0, prima = 0;
+      for (let t = e.i0; t <= e.i1; t++) {
+        const k = e.kIdx[t], { min: lo, max: hi } = S.bandaDia(e.cals[k]._x, e.crp[t], e.cap[t]);   // sin redondear
+        r.ruedas++; prima += S.primaK(e, k)[t]; ancho += hi - lo; usados.add(k);
+        if (e.co1[t] >= lo && e.co1[t] <= hi) r.dentro++;
+      }
+      const unoA = [...usados].map(k => 100 / e.cals[k]._k.A);
+      return { ...r, prima: prima / r.ruedas, ancho: ancho / r.ruedas, fuera: 1 - r.dentro / r.ruedas, unoAmin: Math.min(...unoA), unoAmax: Math.max(...unoA) };
+    });
+  }
+  function porGrupo(filas, grupos) {
+    return grupos.filter(g => g.tipo).map(g => {
+      const f = filas.filter(x => g.ids.includes(x.id)), ruedas = f.reduce((a, x) => a + x.ruedas, 0), dentro = f.reduce((a, x) => a + x.dentro, 0);
+      return { nombre: g.nombre, tipo: g.tipo, ruedas, dentro, fuera: 1 - dentro / ruedas, ancho: f.reduce((a, x) => a + x.ancho, 0) / f.length };
+    });
+  }
+
+  // ancho de los intervalos en puntos porcentuales: con pocos casos la proporción toma pocos valores y un intervalo fino se ve como un peine
+  const anchoBin = casos => casos >= 150 ? 1 : casos >= 70 ? 2 : 4;
+  function intervalos(sim, casos) {
+    const w = anchoBin(casos), v = sim.map(x => x * 100), lo = Math.floor(Math.min(...v) / w) * w, hi = Math.floor(Math.max(...v) / w) * w + w;
+    const n = new Array(Math.round((hi - lo) / w)).fill(0);
+    v.forEach(x => { n[Math.min(n.length - 1, Math.floor((x - lo) / w + EPS))]++; });
+    return { w, lo, hi, n };
+  }
+  function histograma({ sim, obs, umbral, media, casos, pct, nombre }) {
+    const b = intervalos(sim, casos), W = 640, H = 300, L = 42, R = 14, T = 66, B = 40, o = obs == null ? media * 100 : obs * 100;
+    const lo = Math.min(b.lo, Math.floor(o) - 1), hi = Math.max(b.hi, Math.ceil(o) + 1), top = Math.max(...b.n);
+    const x = v => L + (v - lo) / (hi - lo) * (W - L - R), y = n => H - B - n / top * (H - T - B), u = umbral * 100;
+    const paso = [1, 2, 5, 10, 20].find(p => (hi - lo) / p <= 9) || 25;
+    let g = "", barras = "";
+    for (let v = Math.ceil(lo / paso) * paso; v <= hi; v += paso) g += `<text x="${x(v)}" y="${H - B + 16}" text-anchor="middle">${v} %</text>`;
+    b.n.forEach((n, i) => { if (!n) return; const a = b.lo + i * b.w, x0 = x(a) + 1, an = Math.max(1, x(a + b.w) - x(a) - 2);
+      barras += `<rect x="${x0.toFixed(1)}" y="${y(n).toFixed(1)}" width="${an.toFixed(1)}" height="${(H - B - y(n)).toFixed(1)}" data-tip="${n} de ${sim.length} corridas (${fmt(n / sim.length * 100)} %) con entre ${a} % y ${a + b.w} % de regresos"/>`; });
+    g += `<clipPath id="r-cola"><rect x="${x(u)}" y="0" width="${Math.max(0, W - x(u))}" height="${H}"/></clipPath><g fill="var(--barra)">${barras}</g><g fill="var(--accent)" clip-path="url(#r-cola)" pointer-events="none">${barras.replace(/ data-tip="[^"]*"/g, "")}</g>`;
+    g += `<line x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}" stroke="var(--muted)"/><text x="${(L + W - R) / 2}" y="${H - 6}" text-anchor="middle">Proporción de desvíos que regresan en cada corrida</text>`;
+    const marca = (v, txt, fila, color, ancho, dash) => { const der = x(v) > W - 210, izq = x(v) < L + 190, a = txt.lado || (der ? "end" : "start"), an = a === "end" && izq ? "start" : a;
+      return `<line x1="${x(v)}" x2="${x(v)}" y1="${14 + fila * 18}" y2="${H - B}" stroke="${color}" stroke-width="${ancho}" ${dash ? `stroke-dasharray="${dash}"` : ""}/><text x="${x(v) + (an === "end" ? -6 : 6)}" y="${19 + fila * 18}" text-anchor="${an}" class="r-et">${txt.t}</text>`; };
+    g += marca(media * 100, { t: `Media ${pc(media)}`, lado: "end" }, 2, "var(--muted)", 1.5, "2 3");
+    g += marca(u, { t: `Umbral P${String(pct).replace(".", ",")}: ${pc(umbral)}`, lado: "end" }, 1, "var(--ink)", 1.5, "5 3");
+    if (obs != null) g += marca(o, { t: `Observado: ${pc(obs)}` }, 0, "var(--crude)", 3);
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(nombre)}: distribución de la proporción de regresos en ${sim.length} corridas sin reversión. Media ${pc(media)}, umbral ${pc(umbral)}, observado ${pc(obs)}.">${g}</svg>`;
+  }
+
+  /* Figura 8: proporción observada de cada grupo frente a la media y el umbral de su propia referencia. */
+  function regresoPorGrupo(filas, elegido) {
+    const W = 520, alto = 23, L = 116, R = 16, T = 8, B = 26, H = T + B + filas.length * alto, v = filas.flatMap(f => [f.obs.prop, f.u, f.ref]).filter(q => q != null).map(q => q * 100);
+    const lo = Math.floor((Math.min(...v) - 2) / 10) * 10, hi = Math.ceil((Math.max(...v) + 2) / 10) * 10, x = q => L + (q * 100 - lo) / (hi - lo) * (W - L - R);
+    let g = "";
+    for (let q = lo; q <= hi; q += 10) g += `<line x1="${x(q / 100)}" x2="${x(q / 100)}" y1="${T}" y2="${H - B}" stroke="var(--line)"/><text x="${x(q / 100)}" y="${H - 8}" text-anchor="middle">${q} %</text>`;
+    filas.forEach((f, i) => {
+      const yy = T + alto * (i + .5), o = f.obs.prop, est = frente(o, f.u), tip = `${f.nombre}: ${f.obs.reg} de ${f.obs.reg + f.obs.no} desvíos regresan (${pc(o)}). Media de la referencia ${pc(f.ref)}, umbral ${pc(f.u)}`;
+      g += `<g class="r-fila" data-g="${esc(f.nombre)}" data-tip="${esc(tip)}" tabindex="0" role="button" aria-pressed="${f.nombre === elegido}" aria-label="${esc(tip)}"><rect x="0" y="${yy - alto / 2}" width="${W}" height="${alto}" class="r-fondo"/>`;
+      g += `<text x="${L - 10}" y="${yy + 4}" text-anchor="end" class="r-nom"${f.tipo === "total" ? ' style="font-weight:700"' : ""}>${esc(f.nombre)}</text>`;
+      if (o != null && f.u != null) g += `<line x1="${x(f.ref)}" x2="${x(f.u)}" y1="${yy}" y2="${yy}" stroke="var(--muted)" stroke-width="1.5"/><line x1="${x(f.ref)}" x2="${x(f.ref)}" y1="${yy - 4}" y2="${yy + 4}" stroke="var(--muted)" stroke-width="1.5"/><line x1="${x(f.u)}" x2="${x(f.u)}" y1="${yy - 8}" y2="${yy + 8}" stroke="var(--ink)" stroke-width="2.5"/><circle cx="${x(o)}" cy="${yy}" r="5.5" fill="${est === "supera" ? "var(--crude)" : "var(--surface)"}" stroke="var(--crude)" stroke-width="2.5"/>`;
+      g += "</g>";
+    });
+    return `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Proporción de regreso por grupo frente a su umbral">${g}</svg>`;
+  }
+
+  /* Figuras 1 a 6: prima diaria con el rango habitual vigente y los desvíos amplios. El rango se corta cuando entra un balance nuevo. */
+  function primaCasos(e, color, elegido) {
+    const S = window.BIStats, W = 1000, H = 340, L = 46, R = 16, T = 20, B = 30, P = [], lo = [], hi = [], z = S.PRINCIPAL.z;
+    for (let t = e.i0; t <= e.i1; t++) { const k = e.kIdx[t], { m, s } = S.rangoK(e, k); P[t] = S.primaK(e, k)[t]; if (m[t] != null) { lo[t] = m[t] - z * s[t]; hi[t] = m[t] + z * s[t]; } }
+    const v = [...P, ...lo, ...hi].filter(q => q != null).concat(0), a = Math.floor(Math.min(...v) / 20) * 20, b = Math.ceil(Math.max(...v) / 20) * 20, esc20 = (b - a) > 160 ? 40 : 20;
+    const x = t => L + (t - e.i0) / (e.i1 - e.i0 || 1) * (W - L - R), y = q => T + (b - q) / (b - a || 1) * (H - T - B), pt = (t, q) => `${x(t).toFixed(1)},${y(q).toFixed(1)}`;
+    let g = "";
+    for (let q = Math.ceil(a / esc20) * esc20; q <= b; q += esc20) g += `<line x1="${L}" x2="${W - R}" y1="${y(q)}" y2="${y(q)}" stroke="${q === 0 ? "var(--ink)" : "var(--line)"}" stroke-width="${q === 0 ? 1.5 : 1}"/><text x="${L - 8}" y="${y(q) + 4}" text-anchor="end">${q > 0 ? "+" : q < 0 ? "−" : ""}${Math.abs(q)}</text>`;
+    let mes = "", nMes = 0; const meses = new Set(e.fechas.slice(e.i0, e.i1 + 1).map(f => f.slice(0, 7))).size, cada = Math.max(1, Math.ceil(meses / 9));
+    for (let t = e.i0; t <= e.i1; t++) { const m = e.fechas[t].slice(0, 7); if (m !== mes) { mes = m; if (nMes++ % cada === 0) g += `<text x="${x(t)}" y="${H - 10}" text-anchor="${t === e.i0 ? "start" : "middle"}">${m.slice(5)}/${m.slice(2, 4)}</text>`; } }
+    const tramos = []; for (let t = e.i0; t <= e.i1; t++) { const u = tramos[tramos.length - 1]; if (u && u.k === e.kIdx[t]) u.b = t; else tramos.push({ k: e.kIdx[t], a: t, b: t }); }
+    tramos.forEach((s, i) => {
+      const ts = []; for (let t = s.a; t <= s.b; t++) if (lo[t] != null) ts.push(t);
+      if (ts.length > 1) g += `<path d="M${ts.map(t => pt(t, hi[t])).join("L")}L${ts.slice().reverse().map(t => pt(t, lo[t])).join("L")}Z" fill="${color}" opacity=".18"/>`;
+      if (i) g += `<line x1="${x(s.a)}" x2="${x(s.a)}" y1="${T}" y2="${H - B}" stroke="var(--muted)" stroke-dasharray="1 4" data-tip="${dia(e.fechas[s.a])}: entra el balance ${e.cals[s.k].periodo}"/>`;
+    });
+    const sel = e.ev.casos[elegido];
+    if (sel) { const fin = Math.min(e.i1, sel.t + (sel.h || S.PRINCIPAL.plazo)); g += `<rect x="${x(sel.t)}" y="${T}" width="${Math.max(2, x(fin) - x(sel.t))}" height="${H - T - B}" fill="var(--crude)" opacity=".18"/>`; }
+    g += `<path d="${tramos.map(s => { let d = ""; for (let t = s.a; t <= s.b; t++) d += (d ? "L" : "M") + pt(t, P[t]); return d; }).join("")}" fill="none" stroke="${color}" stroke-width="1.8" stroke-linejoin="round"/>`;
+    e.ev.casos.forEach((c, i) => {
+      const cx = x(c.t), cy = y(P[c.t]), marca = c.reg === 1 ? `<circle cx="${cx}" cy="${cy}" r="5" fill="var(--ok)" stroke="var(--surface)" stroke-width="1.5"/>`
+        : c.reg === 0 ? `<path d="M${cx - 5},${cy - 5}l10,10m0,-10l-10,10" stroke="var(--surface)" stroke-width="5"/><path d="M${cx - 5},${cy - 5}l10,10m0,-10l-10,10" stroke="var(--bad)" stroke-width="2.5"/>` : `<rect x="${cx - 4}" y="${cy - 4}" width="8" height="8" fill="var(--surface)" stroke="var(--muted)" stroke-width="2"/>`;
+      g += `<g class="r-caso" data-c="${i}" data-tip="${esc(textoCaso(e, c))}">${marca}<circle cx="${cx}" cy="${cy}" r="11" fill="transparent"/></g>`;
+    });
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(e.id)}: prima diaria, rango habitual y desvíos amplios">${g}<text x="${L}" y="${T - 8}">Prima, USD/bbl</text></svg>`;
+  }
+  const textoCaso = (e, c) => `${dia(e.fechas[c.t])}: la prima se aleja ${sg(c.d0, 1)} USD/bbl de su media. ` +
+    (c.reg === 1 ? `Regresa en ${c.h} ${c.h === 1 ? "rueda" : "ruedas"}.` : c.reg === 0 ? `No regresa en ${window.BIStats.PRINCIPAL.plazo} ruedas.` : "Censurado: faltan ruedas para evaluarlo.") + (c.cruza ? " En el plazo entra un balance nuevo." : "");
+
+  window.BIResultado = { leerNum, porEmpresa, porGrupo, intervalos, histograma, regresoPorGrupo, primaCasos, textoCaso, frente, superadas, fmt, pc, sg, dia };
 })();
 
 /* Gráficos nativos de Excel: ExcelJS no los genera, así que se inyecta DrawingML en el .xlsx. Las series son referencias a celdas
@@ -1021,7 +1256,7 @@ dialog#supuestos{width:min(820px,calc(100vw - 32px));max-height:calc(100vh - 48p
 
   async function exportar(D, opts) {
     const ExcelJS = await libreria(), S = window.BIStats;
-    const { desde, hasta, empresas, CAMPOS, avance = () => {}, percentil = 95 } = opts, Q = percentil / 100;
+    const { desde, hasta, empresas, CAMPOS, avance = () => {}, percentil = 95, simulacion = S.ajuste() } = opts, Q = percentil / 100;
     const hi = D.historia, wb = new ExcelJS.Workbook(), { despeje } = S;
     wb.creator = "Barril Bursátil — TIF Finanzas UADE"; wb.created = new Date();
     wb.calcProperties.fullCalcOnLoad = true;
@@ -1039,7 +1274,7 @@ dialog#supuestos{width:min(820px,calc(100vw - 32px));max-height:calc(100vh - 48p
     const fechas = [...new Set([...emps.flatMap(e => Object.keys(Di[e.id])), ...Object.keys(co1).filter(f => f >= desde && f <= hasta)])].sort();
 
     // --- test: especificación principal, referencia y sensibilidades (8.3)
-    const CF = S.PRINCIPAL, { NSIM, NSENS, SEMILLA } = S;
+    const CF = S.PRINCIPAL, { corridas: NSIM, nSens: NSENS, semilla: SEMILLA } = simulacion;
     emps.forEach(e => { e.ev = S.evaluar(e, CF); });
     const grupos = S.grupos(emps, D), base = S.calibrar(emps), todos = emps.map(e => e.id);
     avance("Simulando la referencia sin reversión…");
@@ -1049,7 +1284,7 @@ dialog#supuestos{width:min(820px,calc(100vw - 32px));max-height:calc(100vh - 48p
       const cfg = { ...CF, z }, cas = emps.flatMap(e => S.evaluar(e, cfg).casos).filter(c => c.reg !== null);
       bandas.push({ z, nCasos: cas.length, obs: cas.filter(c => c.reg === 1).length / cas.length, corridas: z === CF.z ? corridas : await S.simular(emps, base, cfg, NSIM, SEMILLA + 100 + k) });
     }
-    const sens = (await S.sensibilidades(emps, base, (i, n) => avance(`Sensibilidades (${i}/${n})…`))).map(x => ({ ...x, ref: S.media(x.sim), umbral: S.percentil(x.sim, Q) }));
+    const sens = (await S.sensibilidades(emps, base, (i, n) => avance(`Sensibilidades (${i}/${n})…`), null, simulacion)).map(x => ({ ...x, ref: S.media(x.sim), umbral: S.percentil(x.sim, Q) }));
     avance("Armando las hojas…");
 
     // --- Leeme
@@ -1426,7 +1661,7 @@ dialog#supuestos{width:min(820px,calc(100vw - 32px));max-height:calc(100vh - 48p
 })();
 </script>
 <script>(function () {
-  const M = window.MotorBrent;
+  const M = window.MotorBrent, R = window.BIResultado;
   const CAMPOS = {
     prod_crudo_kbd: ["Producción de crudo", "kbbl/d"], prod_otros_kboed: ["Producción gas + NGL", "kboe/d"],
     precio_otros_usd_boe: ["Precio gas + NGL (fijo)", "USD/boe"], diferencial_pct: ["Diferencial de realización vs Brent", "%"],
@@ -1452,7 +1687,10 @@ dialog#supuestos{width:min(820px,calc(100vw - 32px));max-height:calc(100vh - 48p
   const fecha = ts => ts ? new Date(ts * 1000).toLocaleDateString("es-AR", { day: "2-digit", month: "short" }) : "—";
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-  let D, sel = null, over = {}, sintetico = false;
+  let D, sel = null, over = {}, overs = {}, proyeccion = {}, sintetico = false;   // ediciones por empresa: viven hasta recargar la página
+  // Versión de los otros costos de YPF y Petrobras (web/entrega.js): dentro de la ventana de la tesis, los del TIF entregado
+  const segunVersion = v => v === "entrega" && window.BIEntrega ? window.BIEntrega.aplicar(D) : D;
+  const versionPorFecha = hasta => hasta <= TIF[1] ? "entrega" : "corregida";
 
   function cargar() {
     const raw = $("#datos").textContent.trim();
@@ -1483,33 +1721,37 @@ dialog#supuestos{width:min(820px,calc(100vw - 32px));max-height:calc(100vh - 48p
       : `<strong>${ok} de ${D.empresas.length} empresas calibradas automáticamente.</strong> La prima compara cada implícito con el CO1 (primer futuro de Brent). Leer el nivel con cuidado: la producción es plana y el horizonte termina con las reservas probadas (7.4), así que los recursos no probados no entran y el implícito tiende a salir alto; la banda no cubre ese sesgo de especificación (8.3). Las integradas cargan además una estimación gruesa de la refinación.`;
   }
 
+  const DIAS_CURVA = 10;   // un contrato sin cotizar hace más de 10 días no se dibuja: mezcla precios de fechas distintas
   function rail() {
-    const c = D.brent.curva || [], sp = D.brent.spot?.at(-1)?.[1];
-    const W = 900, H = 300, L = 48, R = 170, T = 16, B = 34;
+    const todos = D.brent.curva || [], ult = Math.max(...todos.map(c => c.ts || 0)), vieja = c => c.ts && ult - c.ts > DIAS_CURVA * 86400;
+    const c = todos.filter(p => !vieja(p)), viejos = todos.filter(vieja), sp = D.brent.spot?.at(-1)?.[1];
+    const W = 900, H = 300, L = 48, Rm = 170, T = 16, B = 34;
     const vals = [...c.map(x => x.precio), sp, ...D.empresas.map(e => e.resultado.brent_implicito).filter(Boolean)].filter(v => v != null);
     const lo = Math.floor((Math.min(...vals) - 10) / 10) * 10, hi = Math.ceil((Math.max(...vals) + 10) / 10) * 10;
-    const y = v => T + (hi - v) / (hi - lo) * (H - T - B), n = c.length + 1, x = k => L + k / (n - 1 || 1) * (W - L - R);
+    const mes = p => +p.vencimiento.slice(0, 4) * 12 + +p.vencimiento.slice(5, 7), m0 = c.length ? mes(c[0]) - 1 : 0, m1 = c.length ? mes(c.at(-1)) : 1;
+    const y = v => T + (hi - v) / (hi - lo) * (H - T - B), x = m => L + (m - m0) / (m1 - m0 || 1) * (W - L - Rm);
     let g = "";
-    for (let v = lo; v <= hi; v += 10) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
-    c.forEach((p, k) => { if (k % 3 === 0) g += `<text x="${x(k + 1)}" y="${H - 12}" text-anchor="middle">${p.vencimiento.slice(2).replace("-", "/")}</text>`; });
-    const pts = c.map((p, k) => `${x(k + 1)},${y(p.precio)}`).join(" ");
-    g += `<polyline points="${pts}" fill="none" stroke="var(--crude)" stroke-width="2.5"/>`;
-    if (sp != null) g += `<circle cx="${x(0)}" cy="${y(sp)}" r="5" fill="var(--crude)"/><text x="${x(0) + 9}" y="${y(sp) + 4}" style="fill:var(--crude)">spot ${fmt(sp, 1)}</text>`;
-    const xr = W - R + 18; let pend = 0;
+    for (let v = lo; v <= hi; v += 10) g += `<line x1="${L}" x2="${W - Rm}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
+    for (let m = m0 + 1; m <= m1; m += 3) g += `<text x="${x(m)}" y="${H - 12}" text-anchor="middle">${String((m - 1) % 12 + 1).padStart(2, "0")}/${String(Math.floor((m - 1) / 12)).slice(2)}</text>`;
+    g += `<polyline points="${c.map(p => `${x(mes(p))},${y(p.precio)}`).join(" ")}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>` + c.map(p => `<circle cx="${x(mes(p))}" cy="${y(p.precio)}" r="3" fill="var(--ink)"/><circle cx="${x(mes(p))}" cy="${y(p.precio)}" r="10" fill="transparent" data-tip="Futuro ${p.vencimiento.slice(5)}/${p.vencimiento.slice(0, 4)}: ${fmt(p.precio)} · cotización del ${fecha(p.ts)}"/>`).join("");
+    if (sp != null) g += `<circle cx="${x(m0)}" cy="${y(sp)}" r="5" fill="none" stroke="var(--ink)" stroke-width="2"/><text x="${x(m0) + 9}" y="${y(sp) + 4}">spot ${fmt(sp, 1)}</text>`;
+    const xr = W - Rm + 18, sinValor = D.empresas.filter(e => e.resultado.brent_implicito == null);
     g += `<line x1="${xr - 8}" x2="${xr - 8}" y1="${T}" y2="${H - B}" stroke="var(--line)"/>`;
-    D.empresas.forEach(e => {
-      const v = e.resultado.brent_implicito;
-      if (v != null) g += `<line x1="${L}" x2="${xr - 8}" y1="${y(v)}" y2="${y(v)}" stroke="var(--accent)" stroke-dasharray="3 4"/><text x="${xr}" y="${y(v) + 4}" style="fill:var(--accent)">${e.id} ${fmt(v, 1)}</text>`;
-      else { g += `<text x="${xr}" y="${T + 12 + pend * 17}">${e.id} · pendiente</text>`; pend++; }
-    });
+    D.empresas.filter(e => e.resultado.brent_implicito != null).map(e => ({ e, v: e.resultado.brent_implicito, yy: y(e.resultado.brent_implicito) })).sort((a, b) => a.yy - b.yy)
+      .reduce((prev, it) => { const yy = Math.max(it.yy, prev + 14);
+        g += `<line x1="${L}" x2="${xr - 8}" y1="${it.yy}" y2="${it.yy}" stroke="${COL[it.e.id]}" stroke-width="1.5" stroke-dasharray="3 4"/><text x="${xr}" y="${yy + 4}" style="fill:var(--ink)"><tspan style="fill:${COL[it.e.id]}">■</tspan> ${it.e.id} ${fmt(it.v, 1)}</text>`; return yy; }, -99);
+    sinValor.forEach((e, k) => { g += `<text x="${xr}" y="${H - B - k * 15}">${e.id} · pendiente</text>`; });
     $("#rail").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Curva de futuros Brent e implícitos por empresa">${g}<text x="${L}" y="${T - 4}">USD/bbl</text></svg>`;
+    const co1 = D.brent.primera_linea?.precio, cual = c.findIndex(p => p.precio === co1), mm = p => `${p.vencimiento.slice(5)}/${p.vencimiento.slice(0, 4)}`;
+    $("#rail-nota").textContent = [cual > 0 ? `El CO1 de Yahoo (${fmt(co1)}) ya corresponde al contrato ${mm(c[cual])}; el ${mm(c[0])} todavía cotiza a ${fmt(c[0].precio)}.` : "",
+      viejos.length ? `No se dibuja ${viejos.map(p => `${mm(p)} (última cotización: ${fecha(p.ts)})`).join(", ")}.` : ""].filter(Boolean).join(" ");
   }
 
-  function spark(serie) {
+  function spark(serie, color) {
     if (!serie?.length) return "";
     const v = serie.map(p => p[1]), mn = Math.min(...v), mx = Math.max(...v), w = 280, h = 36;
     const pts = v.map((p, k) => `${(k / (v.length - 1) * w).toFixed(1)},${(h - 2 - (p - mn) / (mx - mn || 1) * (h - 4)).toFixed(1)}`);
-    return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><polygon points="0,${h} ${pts.join(" ")} ${w},${h}" fill="var(--accent-soft)"/><polyline points="${pts.join(" ")}" fill="none" stroke="var(--accent)" stroke-width="1.5"/></svg>`;
+    return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><polygon points="0,${h} ${pts.join(" ")} ${w},${h}" fill="${color}" opacity=".14"/><polyline points="${pts.join(" ")}" fill="none" stroke="${color}" stroke-width="1.5"/></svg>`;
   }
   const chipPerfil = e => `<span class="chip ${e.perfil === "pure-play" ? "pure" : "int"}">${e.perfil === "pure-play" ? "Perfil puro" : "Integrada"}</span>`;
   const sg = (v, d = 1) => v == null || isNaN(v) ? "—" : (v >= 0 ? "+" : "") + fmt(v, d);
@@ -1526,7 +1768,7 @@ dialog#supuestos{width:min(820px,calc(100vw - 32px));max-height:calc(100vh - 48p
     $("#cards").innerHTML = D.empresas.map(e => `
       <button class="card" data-id="${e.id}" aria-label="Abrir ${esc(e.nombre)}">
         <div class="head"><div><h3>${esc(e.nombre)}</h3><span class="tk">${esc(e.ticker_precio)} · ${esc(e.mercado ? e.region : "")}</span></div>${chipPerfil(e)}</div>
-        ${spark(e.mercado.serie_1y)}
+        ${spark(e.mercado.serie_1y, COL[e.id])}
         <div class="kv">
           <div><span class="lbl">Cotización</span><span class="v">${esc(e.mercado.moneda || "")} ${fmt(e.mercado.precio)}</span></div>
           <div><span class="lbl">Capitalización</span><span class="v">USD ${musd(e.mercado.cap_musd)}</span></div>
@@ -1538,10 +1780,19 @@ dialog#supuestos{width:min(820px,calc(100vw - 32px));max-height:calc(100vh - 48p
     document.querySelectorAll(".card").forEach(b => b.onclick = () => { abrir(b.dataset.id); tab("empresa"); });
   }
 
-  function tab(id) {
+  const TABS = ["resultado", "serie", "hoy", "empresa", "como", "fuentes"];
+  function tab(id, historial = true) {
     document.querySelectorAll("nav.tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === id));
     document.querySelectorAll("section[role=tabpanel]").forEach(s => s.hidden = s.id !== id);
-    try { localStorage.setItem("bi_tab", id); } catch (e) {}
+    window.scrollTo(0, 0);
+    // enlace por vista (#/serie, #/empresa/VIST): sirve para abrirla directo desde la presentación
+    const h = `#/${id}${id === "empresa" && sel ? "/" + sel : ""}`;
+    if (historial && location.hash !== h) try { history.pushState(null, "", h); } catch (e) {}
+  }
+  function irAlEnlace() {
+    const [, id, empresa] = location.hash.split("/");
+    if (id === "empresa" && empresa !== sel && D.empresas.some(e => e.id === empresa)) abrir(empresa);
+    tab(TABS.includes(id) ? id : "resultado", false);
   }
 
   const emp = () => D.empresas.find(e => e.id === sel);
@@ -1557,9 +1808,9 @@ dialog#supuestos{width:min(820px,calc(100vw - 32px));max-height:calc(100vh - 48p
   }
 
   function abrir(id) {
-    sel = id; over = {}; sintetico = false;
+    sel = id; over = overs[id] = overs[id] || {}; sintetico = false;
     $("#sel").innerHTML = D.empresas.map(e => `<button aria-pressed="${e.id === id}" data-id="${e.id}">${e.id}</button>`).join("");
-    document.querySelectorAll("#sel button").forEach(b => b.onclick = () => abrir(b.dataset.id));
+    document.querySelectorAll("#sel button").forEach(b => b.onclick = () => { abrir(b.dataset.id); tab("empresa"); });
     const e = emp();
     $("#ficha").innerHTML = `
       <div class="chips" style="margin-bottom:10px">${chipPerfil(e)}<span class="chip">${esc(e.region)}</span><span class="chip">Despejabilidad: ${esc(e.despejabilidad)}</span></div>
@@ -1578,72 +1829,90 @@ dialog#supuestos{width:min(820px,calc(100vw - 32px));max-height:calc(100vh - 48p
     tablaInputs(); calcular();
   }
 
+  const enCampo = (k, v) => String(+(PCT.has(k) ? v * 100 : +v).toFixed(4)).replace(".", ",");
+  function pista(k, texto, error = false) { const el = $("#le-" + k); if (el) { el.textContent = texto; el.classList.toggle("error", error); } }
   function tablaInputs() {
     const v = valores();
     $("#inputs").innerHTML = `<thead><tr><th>Input</th><th>Unidad</th><th>Valor</th><th>Origen</th><th>Fuente</th></tr></thead><tbody>` +
       Object.entries(CAMPOS).map(([k, [lab, u]]) => {
-        const x = v[k], val = x.valor == null ? "" : (PCT.has(k) ? +(x.valor * 100).toFixed(4) : +(+x.valor).toFixed(4));
+        const x = v[k], val = x.valor == null ? "" : enCampo(k, x.valor);
         const cls = x.valor == null ? "miss" : (x.editado ? "edited" : "");
         const url = String(x.fuente || "").match(/https?:\/\/\S+/);
         const fte = (x.fuente ? (url ? `<a href="${esc(url[0])}" target="_blank" rel="noopener">${esc(String(x.fuente).startsWith("http") ? "link" : String(x.fuente).split(/https?:/)[0] || "link")}</a>` : esc(x.fuente)) : "") + (x.nota && !sintetico ? `<div>${esc(x.nota)}</div>` : "") + (x.fecha ? `<div class="mono">${esc(x.fecha)}</div>` : "");
-        return `<tr><td>${lab}</td><td class="mono">${u}</td><td><input id="in-${k}" data-k="${k}" class="${cls}" inputmode="decimal" value="${val}" placeholder="—" aria-label="${lab}"></td>
-          <td><span class="orig ${x.origen}">${{ edgar: "EDGAR", bloomberg: "Bloomberg", automatico: "Automático", derivado: "Calculado", macro: "Mercado", semilla: "Reporte citado", supuesto: "Supuesto", parametro: "Parámetro", equipo: "Equipo", faltante: "Falta", sintetico: "Sintético" }[x.origen]}</span></td><td class="note">${fte}</td></tr>`;
+        return `<tr><td>${lab}</td><td class="mono">${u}</td><td><input id="in-${k}" data-k="${k}" class="${cls}" inputmode="decimal" value="${val}" placeholder="—" aria-label="${lab}"><span class="leido" id="le-${k}"></span></td>
+          <td><span class="orig ${x.origen}">${x.origen === "edgar" && !String(x.fuente).includes("sec.gov") ? "Reporte" : { edgar: "EDGAR", bloomberg: "Bloomberg", automatico: "Automático", derivado: "Calculado", macro: "Mercado", semilla: "Reporte citado", supuesto: "Supuesto", parametro: "Parámetro", equipo: "Equipo", faltante: "Falta", sintetico: "Sintético" }[x.origen]}</span></td><td class="note">${fte}</td></tr>`;
       }).join("") + "</tbody>";
-    document.querySelectorAll("#inputs input").forEach(inp => inp.oninput = () => {
-      const k = inp.dataset.k, raw = inp.value.replace(",", ".");
-      if (raw === "") delete over[k]; else if (!isNaN(+raw)) over[k] = PCT.has(k) ? +raw / 100 : +raw;
-      inp.classList.toggle("edited", raw !== ""); inp.classList.toggle("miss", raw === "" && !valores()[k].valor);
-      calcular();
+    document.querySelectorAll("#inputs input").forEach(inp => {
+      inp.oninput = () => {
+        const k = inp.dataset.k, vacio = inp.value.trim() === "", n = R.leerNum(inp.value), mal = !vacio && isNaN(n);
+        if (vacio || mal) delete over[k]; else over[k] = PCT.has(k) ? n / 100 : n;
+        inp.classList.toggle("mal", mal); inp.classList.toggle("edited", !vacio && !mal); inp.classList.toggle("miss", vacio && valores()[k].valor == null);
+        const cargado = valores()[k].valor;
+        pista(k, mal ? "No es un número: se usa el dato cargado" : vacio ? (cargado == null ? "" : `Vacío: se usa ${enCampo(k, cargado)}`) : `Se usa ${n.toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 4 })}`, mal);
+        calcular();
+      };
     });
   }
 
+  // El valor de hoy no es el último punto de la serie: la serie deja fijos los parámetros desde que se publica cada balance (7.4)
+  function notaSerie(e) {
+    const s = D.historia?.series[e.id]; if (!s?.fecha.length) return "";
+    return `<p class="note">En Serie histórica, al ${R.dia(s.fecha.at(-1))}, da <b class="num">${fmt(s.implicito.at(-1), 1)}</b>. Difiere porque la serie deja fijas las tasas y la beta desde que se publicó el último balance y acá se usan las de hoy; la deuda neta y otros datos del balance también pueden venir de otra fuente.</p>`;
+  }
   function calcular() {
     const e = emp(), v = valores(), i = {}; const faltan = [];
     Object.keys(CAMPOS).forEach(k => { if (v[k].valor == null) faltan.push(CAMPOS[k][0]); else i[k] = +v[k].valor; });
     // refinación (7.4): sigue al WACC, al horizonte y al EBITDA editados, salvo que se pise el valor a mano
     if (over.valor_no_upstream_musd != null) i.ebitda_no_up_12m_musd = 0;
     else if (i.ebitda_no_up_12m_musd && !faltan.length) i.valor_no_upstream_musd = M.valorRefinacion(i);
+    // campos que dependen de otros: el valor calculado se ve en su fila y se avisa si una edición no tiene efecto
+    const noUp = $("#in-valor_no_upstream_musd"); if (noUp && !sintetico && over.valor_no_upstream_musd == null && document.activeElement !== noUp && i.valor_no_upstream_musd != null) noUp.value = enCampo("valor_no_upstream_musd", i.valor_no_upstream_musd);
+    if (over.crecimiento_anual && !i.anios_crecimiento) pista("crecimiento_anual", "Sin efecto hasta cargar los años de crecimiento", true);
+    else if (over.crecimiento_anual) pista("crecimiento_anual", "");
     const acc = e.inputs.acciones_mm?.valor ?? e.fundamentals.acciones_mm;
     let cap = sintetico ? null : e.mercado.cap_musd;
-    const box = $("#resultado");
+    const box = $("#e-res");
     if (faltan.length || (!cap && !sintetico)) {
       box.innerHTML = `<h2>Brent implícito</h2><div class="result"><span class="big">—</span><span>Faltan ${faltan.length} inputs para correr el despeje${!cap ? " y la capitalización" : ""}.</span></div>
         <p class="note">Faltan: ${faltan.slice(0, 12).join(", ")}${faltan.length > 12 ? "…" : ""}</p>
         <p class="note">Podés completarlos a mano arriba para simular, o probar el caso sintético para ver cómo responde la herramienta.</p>`;
       return;
     }
-    if (sintetico) cap = M.valorPatrimonio(i, 75);
+    if (sintetico) cap = M.valorPatrimonio(SINT, 75);   // capitalización fija: al editar un insumo, el implícito se mueve
+    if (!isFinite(M.valorPatrimonio(i, 75))) { box.innerHTML = `<h2>Brent implícito</h2><div class="result"><span class="big">—</span><span>Con estos insumos el modelo no se puede calcular: revisá producción, reservas y tasas.</span></div>`; return; }
     const bi = M.brentImplicito(i, cap), bd = M.banda(i, cap), sens = M.sensibilidad(i, cap).slice(0, 5), ref = refBrent();
     const crec = bi.estado === "ok" && ref ? M.crecimientoImplicito(i, cap, ref) : null;
     const prima = bi.valor == null ? null : bi.valor - ref, enBanda = bd.min != null && ref >= bd.min && ref <= bd.max;   // 7.1: solo fuera de la banda se lee como información del mercado
     const lectura = bi.valor == null ? "" : enBanda ? `El CO1 (${fmt(ref, 1)}) cae dentro de la banda: esta prima no se lee como información del mercado.` : `La cotización incorpora un barril <b>${prima > 0 ? "más caro" : "más barato"}</b> que el CO1 (${fmt(ref, 1)}). Es una lectura condicionada al modelo.`;
     const est = { debajo: "El valor del modelo supera la capitalización aun con Brent USD 10: revisar inputs.", encima: "Ni con Brent USD 300 el modelo alcanza la capitalización: revisar inputs.", no_monotono: "El valor no crece con el Brent: no hay despeje informativo." }[bi.estado] || "";
     box.innerHTML = `<h2>Brent implícito</h2>
-      ${sintetico ? `<div class="banner warn" style="margin:8px 0"><strong>Caso sintético.</strong> Inputs de prueba y capitalización fabricada para que el despeje dé 75. No representa a ${esc(e.nombre)}.</div>` : ""}
+      ${sintetico ? `<div class="banner warn" style="margin:8px 0"><strong>Caso sintético.</strong> Insumos de prueba y capitalización fabricada para que, sin cambios, el despeje dé 75. No representa a ${esc(e.nombre)}.</div>` : ""}
       <div class="result"><span class="big">${bi.valor != null ? fmt(bi.valor, 1) : "—"}</span>
         <span>USD/bbl · banda ${fmt(bd.min, 1)} – ${fmt(bd.max, 1)} · WACC ${fmt(M.wacc(i) * 100, 1)} %</span>
         ${prima != null ? `<span><b>Prima ${sg(prima)}</b> USD/bbl · banda de la prima ${bd.min != null ? `${sg(bd.min - ref)} a ${sg(bd.max - ref)}` : "—"}</span>` : ""}<span>${lectura}${est}</span></div>
+      ${sintetico ? "" : notaSerie(e)}
       ${crec ? `<h3 style="font-size:15px;margin-top:14px">Crecimiento que iguala al CO1</h3>
       <p><b class="num">${txtCrec(crec)}</b></p>
       <p class="note">Cuánto tendría que crecer la producción para que el implícito sea igual al CO1 (${fmt(ref, 1)}). Durante ${crec.anios} años crece con el capex actual y después queda plana con capex de mantenimiento (DD&amp;A por boe); el horizonte sigue cortado en las reservas 1P. Es un diagnóstico del sesgo del caso base, no una proyección. <button type="button" class="linkbtn" data-sup="crecimiento">Ver supuestos</button></p>` : ""}
       <h3 style="font-size:15px;margin-top:14px">Qué mueve el resultado (input ±10 %)</h3>
       <div class="tbl"><table><thead><tr><th>Input</th><th>−10 %</th><th>+10 %</th></tr></thead><tbody>
       ${sens.map(s => `<tr><td>${CAMPOS[s.input][0]}</td><td class="num">${fmt(s.menos10, 1)}</td><td class="num">${fmt(s.mas10, 1)}</td></tr>`).join("")}</tbody></table></div>
-      <div class="range" style="margin-top:14px"><label class="lbl" for="proy">Modo proyección · Brent <span class="num" id="proy-v">${fmt(ref, 0)}</span></label>
-        <input type="range" id="proy" min="30" max="160" step="1" value="${Math.round(ref)}"><div id="proy-out" class="num"></div></div>`;
+      <div class="range" style="margin-top:14px"><label class="lbl" for="proy">Proyección condicional · Brent <span class="num" id="proy-v">${fmt(ref, 0)}</span></label>
+        <input type="range" id="proy" min="30" max="160" step="1" value="${proyeccion[sel] ?? Math.round(ref)}"><div id="proy-out" class="num"></div></div>`;
     const upd = () => {
-      const b = +$("#proy").value; $("#proy-v").textContent = b;
+      const b = +$("#proy").value, vp = M.valorPatrimonio(i, b); $("#proy-v").textContent = b;
+      if (vp <= 0) { $("#proy-out").textContent = `Con este Brent el modelo da un patrimonio negativo (USD ${musd(vp)}): no hay precio por acción.`; return; }
       if (sintetico || !acc) { $("#proy-out").textContent = `Valor del patrimonio: USD ${musd(M.valorPatrimonio(i, b))}`; return; }
       const fx = e.moneda_cotizacion === "BRL" ? D.fx.usd_brl : 1;
       const p = M.precioObjetivo(i, b, acc, e.ratio_adr_acciones, fx);
-      $("#proy-out").innerHTML = `Precio objetivo: ${e.moneda_cotizacion} ${fmt(p)} <span class="note">(hoy ${fmt(e.mercado.precio)})</span>`;
+      $("#proy-out").innerHTML = `Precio por acción según el modelo: ${e.moneda_cotizacion} ${fmt(p)} <span class="note">(hoy ${fmt(e.mercado.precio)})</span>`;
     };
-    $("#proy").oninput = upd; upd();
+    $("#proy").oninput = () => { proyeccion[sel] = +$("#proy").value; upd(); }; upd();
   }
 
   function fuentes() {
     $("#gen").textContent = `data.json generado ${new Date(D.generado).toLocaleString("es-AR")}`;
-    const nom = { "mercado.json": "Cotizaciones (Yahoo Finance)", "brent.json": "Brent spot FRED + curva ICE", "fx.json": "USD/BRL (BCB PTAX)", "fund_sec.json": "Balances EOG (SEC XBRL)", "fund_cvm.json": "Balances PRIO, Petrobras (CVM)", "fund_yf.json": "Estados financieros de las 6 (yfinance)", "ar_se.json": "Producción y reservas operadas VIST, YPF (Secretaría de Energía)", "edgar.json": "Releases y 10-Q/10-K (SEC EDGAR)", "macro.json": "rf, ERP, betas (FRED, Damodaran) y Medanito (SE)", "riesgo_pais.json": "Riesgo país de Argentina: EMBI (ArgentinaDatos)" };
+    const nom = { "mercado.json": "Cotizaciones (Yahoo Finance)", "brent.json": "Brent spot FRED + curva ICE", "fx.json": "USD/BRL (BCB PTAX)", "fund_sec.json": "Balances EOG (SEC XBRL)", "fund_cvm.json": "Balances PRIO, Petrobras (CVM)", "fund_yf.json": "Estados financieros de las 6 (yfinance)", "ar_se.json": "Producción y reservas operadas VIST, YPF (Secretaría de Energía)", "edgar.json": "Releases y 10-Q/10-K (SEC EDGAR)", "macro.json": "rf, ERP, betas (FRED, Damodaran) y Medanito (SE)", "serie.json": "Serie histórica del Brent (Bloomberg, Yahoo y FRED)", "riesgo_pais.json": "Riesgo país de Argentina: EMBI (ArgentinaDatos)" };
     $("#t-fuentes").innerHTML = `<thead><tr><th>Fuente</th><th>Estado</th><th>Última actualización</th></tr></thead><tbody>` +
       D.fuentes_estado.map(f => `<tr><td>${nom[f.archivo] || f.archivo}</td><td><span class="st ${f.estado === "ok" ? "ok" : f.estado === "desactualizado" ? "desactualizado" : "sin"}"></span>${f.estado}</td><td class="mono">${f.actualizado ? new Date(f.actualizado).toLocaleString("es-AR") : "—"}</td></tr>`).join("") +
       `<tr><td>Inputs editados por el equipo (inputs/operativos.csv)</td><td><span class="st ${D.empresas.some(e => Object.values(e.inputs).some(v => v.origen === "equipo")) ? "ok" : "sin"}"></span>${D.empresas.some(e => Object.values(e.inputs).some(v => v.origen === "equipo")) ? "con datos" : "sin cargar"}</td><td class="mono">—</td></tr></tbody>`;
@@ -1674,7 +1943,6 @@ dialog#supuestos{width:min(820px,calc(100vw - 32px));max-height:calc(100vh - 48p
   function notas() {
     const N = D.notas || { importante: [], pendientes: [] };
     const abiertos = N.pendientes.filter(p => p.estado !== "resuelto");
-    $("#n-pend").textContent = abiertos.length;
     $("#notas-fecha").textContent = `Actualizado ${N.actualizado || "—"} · ${abiertos.length} pendientes abiertos (${abiertos.filter(p => p.prioridad === "alta").length} de prioridad alta). Se edita en config/pendientes.json.`;
     $("#n-imp").innerHTML = N.importante.map(x => `<div class="imp"><h3>${esc(x.titulo)}</h3><p>${esc(x.texto)}</p></div>`).join("");
     const orden = { alta: 0, media: 1, baja: 2 };
@@ -1706,7 +1974,8 @@ dialog#supuestos{width:min(820px,calc(100vw - 32px));max-height:calc(100vh - 48p
 
   // ------------------------------------------------------------------ serie histórica
   const COL = { VIST: "var(--s1)", YPF: "var(--s2)", EOG: "var(--s3)", SU: "var(--s4)", PRIO: "var(--s5)", PBR: "var(--s6)" };
-  const H = { desde: null, hasta: null, ref: "brent_1l", vista: "implicito", activos: new Set() };
+  const H = { desde: null, hasta: null, ref: "brent_1l", vista: "implicito", ver: "entrega", activos: new Set() };
+  const HI = () => segunVersion(H.ver).historia;
   function hInit() {
     const hi = D.historia; if (!hi) { $("#h-chart").innerHTML = "<p class='note'>Todavía no se generó la serie histórica (python -m pipeline.historia).</p>"; return; }
     const ids = Object.keys(hi.series).filter(e => hi.series[e].fecha.length);
@@ -1715,14 +1984,14 @@ dialog#supuestos{width:min(820px,calc(100vw - 32px));max-height:calc(100vh - 48p
     const f0 = todas[0], f1 = todas.at(-1);
     const menos1a = (() => { const d = new Date(f1); d.setFullYear(d.getFullYear() - 1); return d.toISOString().slice(0, 10); })();
     const presets = [["Ventana de la tesis 3T24–2T26", TIF[0], TIF[1]], ["Último año", menos1a, f1], ["Todo", f0, f1]];
-    try { const g = JSON.parse(localStorage.getItem("bi_rango") || "null"); if (g) { H.desde = g[0]; H.hasta = g[1]; } } catch (e) {}
-    H.desde = H.desde || TIF[0]; H.hasta = H.hasta || TIF[1];
+    H.desde = TIF[0]; H.hasta = TIF[1]; $("#h-ref").value = H.ref; $("#h-vista").value = H.vista; $("#h-ver").value = H.ver;
+    const rango = (a, b) => { H.desde = a; H.hasta = b; H.ver = versionPorFecha(b); $("#h-desde").value = a; $("#h-hasta").value = b; $("#h-ver").value = H.ver; hDraw(); };
     $("#h-desde").min = $("#h-hasta").min = f0; $("#h-desde").max = $("#h-hasta").max = f1;
     $("#h-desde").value = H.desde; $("#h-hasta").value = H.hasta;
     $("#h-presets").innerHTML = presets.map(([n, a, b]) => `<button class="btn" data-a="${a}" data-b="${b}">${n}</button>`).join("");
-    document.querySelectorAll("#h-presets button").forEach(b => b.onclick = () => { H.desde = b.dataset.a; H.hasta = b.dataset.b; $("#h-desde").value = H.desde; $("#h-hasta").value = H.hasta; hDraw(); });
-    $("#h-desde").onchange = () => { H.desde = $("#h-desde").value; hDraw(); };
-    $("#h-hasta").onchange = () => { H.hasta = $("#h-hasta").value; hDraw(); };
+    document.querySelectorAll("#h-presets button").forEach(b => b.onclick = () => rango(b.dataset.a, b.dataset.b));
+    $("#h-desde").onchange = $("#h-hasta").onchange = () => rango($("#h-desde").value, $("#h-hasta").value);
+    $("#h-ver").onchange = () => { H.ver = $("#h-ver").value; hDraw(); };
     $("#h-ref").onchange = () => { H.ref = $("#h-ref").value; hDraw(); };
     $("#h-vista").onchange = () => { H.vista = $("#h-vista").value; hDraw(); };
     $("#h-emp").innerHTML = D.empresas.map(e => `<button data-e="${e.id}" aria-pressed="${H.activos.has(e.id)}" ${ids.includes(e.id) ? "" : "disabled title='Sin serie'"}><i style="background:${COL[e.id]}"></i>${e.id}</button>`).join("");
@@ -1736,8 +2005,9 @@ dialog#supuestos{width:min(820px,calc(100vw - 32px));max-height:calc(100vh - 48p
   function refSerie() { const r = D.historia[H.ref]; return Object.fromEntries(r.fecha.map((f, i) => [f, r.valor[i]])); }
   function refAl(ref, fechasOrd, f) { let lo = 0, hi = fechasOrd.length - 1, best = null; while (lo <= hi) { const m = (lo + hi) >> 1; if (fechasOrd[m] <= f) { best = fechasOrd[m]; lo = m + 1; } else hi = m - 1; } return best ? ref[best] : null; }
   function hDraw() {
-    try { localStorage.setItem("bi_rango", JSON.stringify([H.desde, H.hasta])); } catch (e) {}
-    const hi = D.historia, act = [...H.activos].filter(e => hi.series[e]?.fecha.length);
+    document.querySelectorAll("#h-presets button").forEach(b => b.setAttribute("aria-pressed", b.dataset.a === H.desde && b.dataset.b === H.hasta));
+    $("#h-ver-nota").textContent = H.ver === "entrega" ? "YPF y Petrobras se muestran con los otros costos del TIF entregado. La corrección posterior baja el nivel de sus implícitos." : "YPF y Petrobras se muestran con los otros costos corregidos el 18/11, después de la entrega: su nivel no coincide con el de las tablas del TIF.";
+    const hi = HI(), act = [...H.activos].filter(e => hi.series[e]?.fecha.length);
     const ref = refSerie(), refF = Object.keys(ref).sort();
     const fechas = [...new Set([...refF.filter(enRango), ...act.flatMap(e => hi.series[e].fecha.filter(enRango))])].sort();
     if (fechas.length < 2) { $("#h-chart").innerHTML = "<p class='note'>No hay datos en ese rango.</p><div class='tip' id='h-tip' hidden></div>"; hTest(act, ref, refF); return; }
@@ -1793,7 +2063,7 @@ dialog#supuestos{width:min(820px,calc(100vw - 32px));max-height:calc(100vh - 48p
   }
   // sensibilidad al valor de refinación (objetivos a y b): cada escenario cambia solo ese término en cada balance
   function hRefi(ref) {
-    const S = window.BIStats, hi = D.historia; if (!S) return;
+    const S = window.BIStats, hi = HI(); if (!S) return;
     const ESC = [["Caso base: flujos con horizonte finito (7.4)", v => v], ["Caso base −30 %", v => v * .7], ["Caso base +30 %", v => v * 1.3],
       ["Perpetuidad sin crecimiento (tiene valor terminal)", (v, r, x) => (x.ebitda_no_up_12m_musd || 0) * (1 - x.tasa_impuesto) / r], ["Sin refinación", () => 0]];
     const primas = (id, fn) => { const s = hi.series[id], cal = Object.fromEntries(hi.calibraciones[id].map(k => [k.periodo, S.plano(k)])), o = {};
@@ -1807,7 +2077,7 @@ dialog#supuestos{width:min(820px,calc(100vw - 32px));max-height:calc(100vh - 48p
     $("#h-refi").innerHTML = `<thead><tr><th>Valor de refinación</th>${INT.map(id => `<th class="num">Prima ${id}</th>`).join("")}${PARES.map(([a, b]) => `<th class="num">${a} − ${b}</th>`).join("")}</tr></thead><tbody>${filas.join("")}</tbody>`;
   }
   function hTest(act, ref, refF) {
-    const hi = D.historia;
+    const hi = HI();
     const corr = (a, b) => { const n = a.length; if (n < 3) return null; const ma = a.reduce((s, v) => s + v, 0) / n, mb = b.reduce((s, v) => s + v, 0) / n;
       let sab = 0, sa = 0, sb = 0; for (let i = 0; i < n; i++) { sab += (a[i] - ma) * (b[i] - mb); sa += (a[i] - ma) ** 2; sb += (b[i] - mb) ** 2; } return sab / Math.sqrt(sa * sb); };
     const filas = act.map(e => { const s = hi.series[e]; const pares = s.fecha.map((f, i) => [f, s.implicito[i], ref[f]]).filter(([f, v, r]) => enRango(f) && v != null && r != null);
@@ -1827,78 +2097,151 @@ dialog#supuestos{width:min(820px,calc(100vw - 32px));max-height:calc(100vh - 48p
   }
 
   // ---------- prueba de la hipótesis y descarga a Excel (web/excel_stats.js, web/excel.js)
-  const X = { activos: new Set(), pct: 95, corrida: 0, res: null, sens: null, t: null };
-  const TIF = ["2024-07-01", "2026-06-30"];
-  const pc = v => v == null ? "—" : fmt(v * 100, 1) + " %";
+  const TIF = ["2024-07-01", "2026-06-30"], PCT_TIF = 95;
+  const X = { activos: new Set(), pct: PCT_TIF, ver: "entrega", sim: null, grupo: "Total", emp: null, caso: -1, corrida: 0, res: null, sens: null, t: null };
+  const pc = R.pc, miles = v => v.toLocaleString("es-AR");
   const pctTxt = () => String(X.pct).replace(".", ",");
+  const simDelTif = () => { const d = window.BIStats.ajuste(); return X.sim.corridas === d.corridas && X.sim.semilla === d.semilla; };
+  const enVentana = () => $("#x-desde").value === TIF[0] && $("#x-hasta").value === TIF[1];
+  const esTesis = () => enVentana() && X.activos.size === D.empresas.length && X.pct === PCT_TIF && X.ver === "entrega" && simDelTif();
+  const veredicto = f => f == null ? "—" : `<span class="${{ supera: "si", iguala: "", no: "no" }[f]}">${{ supera: "Sí", iguala: "Iguala", no: "No" }[f]}</span>`;
+  const pp = v => v == null ? "—" : R.sg(v * 100) + " pp";
+
+  function xEstado() {       // qué configuración se está viendo: la de la tesis u otra
+    const t = esTesis(), n = X.activos.size, a = $("#x-desde").value, b = $("#x-hasta").value;
+    $("#x-chip").textContent = t ? "Configuración de la tesis" : a && b && (a < TIF[0] || b > TIF[1]) ? "Fuera de la ventana de la tesis: exploratorio" : "Configuración modificada";
+    $("#x-chip").classList.toggle("aviso", !t); $("#x-tesis").hidden = t;
+    $("#x-resumen").textContent = `${a && b ? `${R.dia(a)} a ${R.dia(b)}` : "—"} · ${n} ${n === 1 ? "empresa" : "empresas"} · P${pctTxt()} · costos ${X.ver === "entrega" ? "de la entrega" : "corregidos"}`;
+    $("#b-ajuste").classList.toggle("cambiado", !simDelTif());
+    return t;
+  }
   function xPintar() {       // con el percentil solo cambia el umbral: no hace falta volver a simular
-    const r = X.res, S = window.BIStats; if (!r) return;
-    const Q = X.pct / 100, fila = g => { const a = g.sim, u = S.percentil(a, Q), o = g.obs; return { ...g, u, ref: a.length ? S.media(a) : null, sup: o.prop != null && u != null && o.prop > u, pos: o.prop == null ? null : a.filter(v => v <= o.prop).length / a.length }; };
-    const gs = r.grupos.map(fila), T = gs[gs.length - 1], o = T.obs;
-    const kp = [["Desvíos amplios", o.n], ["Regresan en el plazo", o.reg], ["Proporción de regreso", pc(o.prop)], ["Referencia media", pc(T.ref)], [`Umbral (P${pctTxt()})`, pc(T.u)], ["¿Supera el umbral?", T.sup ? "Sí" : "No"]];
+    const r = X.res, S = window.BIStats, tesis = xEstado(); if (!r) return;
+    const Q = X.pct / 100, gs = r.grupos.map(g => { const u = S.percentil(g.sim, Q); return { ...g, u, ref: g.sim.length ? S.media(g.sim) : null, frente: R.frente(g.obs.prop, u), pos: R.superadas(g.sim, g.obs.prop) }; });
+    const T = gs[gs.length - 1], o = T.obs, sens = X.sens && X.sens.map(s => ({ ...s, u: S.percentil(s.sim, Q) }));
+    const kp = [["Desvíos amplios", o.n], ["Regresan en 10 ruedas", o.reg], ["Proporción de regreso", pc(o.prop)], ["Media sin reversión", pc(T.ref)], [`Umbral (P${pctTxt()})`, pc(T.u)], ["Corridas superadas", pc(T.pos)],
+      ["Sensibilidades que superan", sens ? `${sens.filter(s => R.frente(s.prop, s.u) === "supera").length} de ${sens.length}` : "…"]];
     $("#x-kpis").innerHTML = kp.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join("");
-    let lect = `La proporción de regreso (${pc(o.prop)}) ${T.sup ? "supera" : "no supera"} el umbral (${pc(T.u)}): con la especificación principal la hipótesis ${T.sup ? "se sostiene" : "no se sostiene"}.`;
-    if (X.sens) { const n = X.sens.filter(s => s.prop > S.percentil(s.sim, Q)).length; lect += ` Supera el umbral en ${n} de ${X.sens.length} escenarios de sensibilidad.`; }
-    $("#x-lect").textContent = lect;
-    $("#x-tabla").innerHTML = `<thead><tr><th>Grupo</th><th class="num">Casos</th><th class="num">Regresos</th><th class="num">No regresan</th><th class="num">Censurados</th><th class="num">Proporción</th><th class="num">Referencia media</th><th class="num">Umbral</th><th class="num">Exceso</th><th>¿Supera?</th><th class="num">Posición en la referencia</th><th class="num">Ruedas hasta regreso</th><th class="num">|d0| medio</th><th class="num">Cruzan balance</th></tr></thead><tbody>` +
-      gs.map(g => { const x = g.obs, ex = x.prop != null && g.u != null ? x.prop - g.u : null; return `<tr class="${g.tipo === "total" ? "xtotal" : ""}"><td>${esc(g.nombre)}</td><td class="num">${x.n}</td><td class="num">${x.reg}</td><td class="num">${x.no}</td><td class="num">${x.cen}</td><td class="num">${pc(x.prop)}</td><td class="num">${pc(g.ref)}</td><td class="num">${pc(g.u)}</td><td class="num">${ex == null ? "—" : (ex >= 0 ? "+" : "") + fmt(ex * 100, 1) + " pp"}</td><td>${x.prop == null ? "—" : `<span class="${g.sup ? "si" : "no"}">${g.sup ? "Sí" : "No"}</span>`}</td><td class="num">${pc(g.pos)}</td><td class="num">${fmt(x.h, 1)}</td><td class="num">${fmt(x.d0, 2)}</td><td class="num">${x.cruza}</td></tr>`; }).join("") + "</tbody>";
-    if (X.sens) {
-      const m = X.sens[0], cr = r.sinCruzar, filas = X.sens.map(s => [s.nombre, s.cas, s.reg, s.prop, s.sim]).concat(cr.nSc ? [["Solo casos que no cruzan un balance", cr.nSc, cr.regSc, cr.regSc / cr.nSc, m.sim]] : []);
-      $("#x-sens").innerHTML = `<thead><tr><th>Escenario</th><th class="num">Casos</th><th class="num">Regresos</th><th class="num">Proporción</th><th class="num">Referencia media</th><th class="num">Umbral (P${pctTxt()})</th><th class="num">Exceso</th><th>¿Supera?</th></tr></thead><tbody>` +
-        filas.map(([n, c, g, p, a]) => { const u = S.percentil(a, Q), sup = p > u; return `<tr><td>${esc(n)}</td><td class="num">${c}</td><td class="num">${g}</td><td class="num">${pc(p)}</td><td class="num">${pc(S.media(a))}</td><td class="num">${pc(u)}</td><td class="num">${(p - u >= 0 ? "+" : "") + fmt((p - u) * 100, 1)} pp</td><td><span class="${sup ? "si" : "no"}">${sup ? "Sí" : "No"}</span></td></tr>`; }).join("") + "</tbody>";
+    const sup = T.frente === "supera", frase = { supera: "supera", iguala: "iguala", no: "no supera" }[T.frente];
+    $("#x-lect").textContent = T.frente == null ? "No hay desvíos amplios para evaluar con esta configuración."
+      : tesis ? `La hipótesis ${sup ? "se sostiene" : "no se sostiene"}: regresa a su rango habitual el ${pc(o.prop)} de los desvíos amplios, ${sup ? "por encima del" : "sin superar el"} umbral de ${pc(T.u)}.`
+      : `Con esta configuración regresa el ${pc(o.prop)} de los desvíos amplios: ${frase} el umbral de ${pc(T.u)}. Es una lectura exploratoria; la hipótesis se evalúa con la configuración de la tesis.`;
+    const g = gs.find(x => x.nombre === X.grupo) || T, hayGrafico = g.sim.length && g.u != null;
+    $("#r-histo-sub").textContent = `${g.nombre} · ${miles(X.sim.corridas)} corridas, semilla ${X.sim.semilla}. ${g.pos == null ? "" : `Lo observado supera al ${pc(g.pos)} de las corridas; en color, las que quedan sobre el umbral.`}`;
+    $("#r-histo").innerHTML = hayGrafico ? R.histograma({ sim: g.sim, obs: g.obs.prop, umbral: g.u, media: g.ref, casos: g.obs.n, pct: X.pct, nombre: g.nombre }) : "<p class='note'>Sin desvíos para este grupo.</p>";
+    $("#r-grupos").innerHTML = gs.some(x => x.u != null) ? R.regresoPorGrupo(gs, g.nombre) : "";
+    $("#x-tabla").innerHTML = `<thead><tr><th>Grupo</th><th class="num">Casos</th><th class="num">Regresos</th><th class="num">No regresan</th><th class="num">Censurados</th><th class="num">Proporción</th><th class="num">Media sin reversión</th><th class="num">Umbral</th><th class="num">Exceso</th><th>¿Supera?</th><th class="num">Corridas superadas</th><th class="num">Ruedas hasta regreso</th><th class="num">|d0| medio</th><th class="num">Cruzan balance</th></tr></thead><tbody>` +
+      gs.map(g => { const x = g.obs; return `<tr class="${g.tipo === "total" ? "xtotal" : ""}"><td>${esc(g.nombre)}</td><td class="num">${x.n}</td><td class="num">${x.reg}</td><td class="num">${x.no}</td><td class="num">${x.cen}</td><td class="num">${pc(x.prop)}</td><td class="num">${pc(g.ref)}</td><td class="num">${pc(g.u)}</td><td class="num">${x.prop == null || g.u == null ? "—" : pp(x.prop - g.u)}</td><td>${veredicto(g.frente)}</td><td class="num">${pc(g.pos)}</td><td class="num">${fmt(x.h, 1)}</td><td class="num">${fmt(x.d0, 2)}</td><td class="num">${x.cruza}</td></tr>`; }).join("") + "</tbody>";
+    $("#x-sens-sub").textContent = `Cada fila recalcula los casos y la referencia con un parámetro distinto y ${miles(X.sim.nSens)} corridas. Por eso el umbral de la primera fila puede diferir en décimas del resultado principal, que usa ${miles(X.sim.corridas)}.`;
+    if (sens) {
+      const cr = r.sinCruzar, filas = sens.map(s => [s.nombre, s.cas, s.reg, s.prop, s.sim, s.u]).concat(cr.nSc ? [["Solo casos que no cruzan un balance", cr.nSc, cr.regSc, cr.regSc / cr.nSc, sens[0].sim, sens[0].u]] : []);
+      $("#x-sens").innerHTML = `<thead><tr><th>Escenario</th><th class="num">Casos</th><th class="num">Regresos</th><th class="num">Proporción</th><th class="num">Media sin reversión</th><th class="num">Umbral (P${pctTxt()})</th><th class="num">Exceso</th><th>¿Supera?</th></tr></thead><tbody>` +
+        filas.map(([n, c, g, p, a, u]) => `<tr><td>${esc(n)}</td><td class="num">${c}</td><td class="num">${g}</td><td class="num">${pc(isNaN(p) ? null : p)}</td><td class="num">${pc(a.length ? S.media(a) : null)}</td><td class="num">${pc(u)}</td><td class="num">${isNaN(p) || u == null ? "—" : pp(p - u)}</td><td>${veredicto(isNaN(p) ? null : R.frente(p, u))}</td></tr>`).join("") + "</tbody>";
     } else $("#x-sens").innerHTML = `<tbody><tr><td class="note">Calculando sensibilidades…</td></tr></tbody>`;
-    const dn = r.dinamica, cf = [["% de ruedas fuera del rango (≈5 % si fuera normal)", d => pc(d.fue)], ["Coeficiente AR(1), ρ", d => fmt(d.rho, 3)], ["Vida media del desvío (ruedas)", d => d.vida == null ? "sin reversión" : fmt(d.vida, 0)], ["t de (ρ−1), tipo Dickey-Fuller (5 %: −2,86)", d => fmt(d.t, 2)], ["Autocorrelación de los cambios diarios", d => fmt(d.ac, 3)], ["Ruido de cierre implícito (USD/bbl)", d => fmt(d.ruido, 2)], ["Desvío de los cambios diarios (USD/bbl)", d => fmt(d.sdd, 2)]];
+    const dn = r.dinamica, cf = [["% de ruedas fuera del rango (≈5 % si fuera normal)", d => pc(d.fue)], ["Autocorrelación de primer orden, φ", d => fmt(d.rho, 3)], ["Vida media del desvío (ruedas)", d => d.vida == null ? "sin reversión" : fmt(d.vida, 0)], ["t de (φ−1), tipo Dickey-Fuller (5 %: −2,86)", d => fmt(d.t, 2)], ["Autocorrelación de los cambios diarios", d => fmt(d.ac, 3)], ["Ruido de cierre implícito (USD/bbl)", d => fmt(d.ruido, 2)], ["Desvío de los cambios diarios (USD/bbl)", d => fmt(d.sdd, 2)]];
     $("#x-din").innerHTML = `<thead><tr><th>Métrica</th>${dn.map(d => `<th class="num">${d.id}</th>`).join("")}</tr></thead><tbody>` + cf.map(([n, f]) => `<tr><td>${n}</td>${dn.map(d => `<td class="num">${f(d)}</td>`).join("")}</tr>`).join("") + "</tbody>";
   }
+  function rCasos() {        // prima de una empresa con su rango y sus desvíos (Figuras 1 a 6)
+    const es = X.res?.emps; if (!es) return;
+    const e = es.find(x => x.id === X.emp) || es[0]; X.emp = e.id;
+    $("#r-emp").innerHTML = es.map(x => `<button type="button" data-e="${x.id}" aria-pressed="${x.id === e.id}"><i style="background:${COL[x.id]}"></i>${x.id}</button>`).join("");
+    $("#r-casos").innerHTML = R.primaCasos(e, COL[e.id], X.caso);
+    const c = e.ev.casos, ob = window.BIStats.observado([e], [e.id]);
+    $("#r-caso").textContent = c[X.caso] ? R.textoCaso(e, c[X.caso]) : `${e.id}: ${ob.n} desvíos amplios, ${ob.reg} regresan en el plazo${ob.h == null ? "" : ` (en ${fmt(ob.h, 1)} ruedas en promedio)`}.`;
+    $("#r-lista").innerHTML = `<thead><tr><th>Fecha</th><th>Balance</th><th class="num">Distancia inicial a la media (USD/bbl)</th><th>¿Regresa?</th><th class="num">Ruedas</th><th>Cruza balance</th></tr></thead><tbody>` +
+      c.map(x => `<tr><td class="mono">${R.dia(e.fechas[x.t])}</td><td class="mono">${e.cals[x.k].periodo}</td><td class="num">${R.sg(x.d0, 2)}</td><td>${x.reg == null ? "Censurado" : x.reg ? '<span class="si">Sí</span>' : '<span class="no">No</span>'}</td><td class="num">${x.h ?? "—"}</td><td>${x.cruza ? "Sí" : "—"}</td></tr>`).join("") + "</tbody>";
+  }
+  function rBanda(desde, hasta) {   // Tablas 3 y 6: nivel de la prima, 1/A y ruedas con el CO1 fuera de la banda
+    const S = window.BIStats, filas = R.porEmpresa(X.res.emps), agr = R.porGrupo(filas, X.res.grupos), otra = X.ver === "entrega" ? "corregida" : "entrega";
+    const cambian = X.res.emps.map(e => e.id).filter(id => window.BIEntrega.EMPRESAS.includes(id));
+    const alt = Object.fromEntries(R.porEmpresa(cambian.map(id => S.preparar(segunVersion(otra), id, desde, hasta))).map(f => [f.id, f.prima]));
+    const cel = f => `<td class="num">${fmt(f.ancho, 1)}</td><td class="num">${f.ruedas}</td><td class="num">${f.dentro}</td><td class="num">${pc(f.fuera)}</td>`, d = v => fmt(v, v < .12 ? 3 : 2);
+    $("#r-banda").innerHTML = `<thead><tr><th>Empresa o grupo</th><th class="num">Prima media (USD/bbl)</th>${cambian.length ? `<th class="num">${otra === "corregida" ? "Con la corrección del 18/11" : "En el TIF entregado"}</th>` : ""}<th class="num">1/A: USD/bbl por cada 100 MUSD de error</th><th class="num">Ancho medio de la banda</th><th class="num">Ruedas</th><th class="num">CO1 dentro de la banda</th><th class="num">CO1 fuera de la banda</th></tr></thead><tbody>` +
+      filas.map(f => `<tr><td><b>${f.id}</b></td><td class="num">${R.sg(f.prima)}</td>${cambian.length ? `<td class="num">${alt[f.id] == null ? "igual" : R.sg(alt[f.id])}</td>` : ""}<td class="num">${d(f.unoAmin)} a ${d(f.unoAmax)}</td>${cel(f)}</tr>`).join("") +
+      agr.map(f => `<tr class="${f.tipo === "total" ? "xtotal" : ""}"><td>${esc(f.nombre)}</td><td></td>${cambian.length ? "<td></td>" : ""}<td></td>${cel(f)}</tr>`).join("") + "</tbody>";
+    $("#r-banda-nota").textContent = cambian.length ? "Después de entregar el TIF se corrigieron los otros costos de YPF y Petrobras: incluían gastos comerciales del downstream que ya están descontados en la refinación. La corrección baja el nivel de sus primas. En la ventana de la tesis no cambia la prueba de la hipótesis: los mismos casos, regresos y umbral." : "";
+  }
   async function xCalcular() {
-    const S = window.BIStats, id = ++X.corrida, sigue = () => id === X.corrida, desde = $("#x-desde").value, hasta = $("#x-hasta").value;
-    const avisar = t => { $("#x-kpis").innerHTML = ""; $("#x-lect").textContent = t; ["#x-tabla", "#x-sens", "#x-din"].forEach(q => { $(q).innerHTML = ""; }); };
-    X.res = X.sens = null;
-    if (!desde || !hasta || desde > hasta) return avisar("Revisá el rango: 'Desde' tiene que ser anterior a 'Hasta'.");
-    if (!X.activos.size) return avisar("Elegí al menos una empresa.");
-    const emps = D.empresas.filter(e => X.activos.has(e.id)).map(e => S.preparar(D, e.id, desde, hasta)).filter(Boolean);
-    if (!emps.length || emps.some(e => e.n < S.MIN_RUEDAS)) return avisar("No hay suficientes ruedas para ese rango y esas empresas.");
-    avisar("Simulando la referencia…");
+    const S = window.BIStats, id = ++X.corrida, sigue = () => id === X.corrida, desde = $("#x-desde").value, hasta = $("#x-hasta").value, panel = $("#x-panel");
+    const vaciar = t => { panel.classList.remove("calculando"); $("#x-lect").textContent = t; ["#x-kpis", "#x-tabla", "#x-sens", "#x-din", "#r-histo", "#r-histo-sub", "#r-grupos", "#r-emp", "#r-casos", "#r-caso", "#r-lista", "#r-banda", "#r-banda-nota"].forEach(q => { $(q).innerHTML = ""; }); };
+    X.res = X.sens = null; X.caso = -1; xEstado();
+    if (!desde || !hasta || desde > hasta) return vaciar("Revisá el rango: 'Desde' tiene que ser anterior a 'Hasta'.");
+    if (!X.activos.size) return vaciar("Elegí al menos una empresa.");
+    const DV = segunVersion(X.ver), emps = D.empresas.filter(e => X.activos.has(e.id)).map(e => S.preparar(DV, e.id, desde, hasta)).filter(Boolean);
+    if (!emps.length || emps.some(e => e.n < S.MIN_RUEDAS)) return vaciar("No hay suficientes ruedas para ese rango y esas empresas.");
+    panel.classList.add("calculando"); $("#x-lect").textContent = "Simulando la referencia…";
     await new Promise(r => setTimeout(r));
     emps.forEach(e => { e.ev = S.evaluar(e, S.PRINCIPAL); });
-    const base = S.calibrar(emps), cor = await S.simular(emps, base, S.PRINCIPAL, S.NSIM, S.SEMILLA, sigue);
+    const base = S.calibrar(emps), sim = X.sim, cor = await S.simular(emps, base, S.PRINCIPAL, sim.corridas, sim.semilla, sigue, (c, n) => { if (sigue()) $("#x-lect").textContent = `Simulando la referencia… ${Math.round(c / n * 100)} %`; });
     if (!cor || !sigue()) return;
-    X.res = { grupos: S.grupos(emps, D).map(g => ({ ...g, obs: S.observado(emps, g.ids), sim: cor.map(c => S.propSim(c, emps, g.ids)).filter(v => v != null) })),
+    X.res = { emps, grupos: S.grupos(emps, D).map(g => ({ ...g, obs: S.observado(emps, g.ids), sim: cor.map(c => S.propSim(c, emps, g.ids)).filter(v => v != null) })),
       sinCruzar: S.observado(emps, emps.map(e => e.id)), dinamica: emps.map(e => ({ id: e.id, ...S.dinamica(e) })) };
-    xPintar();
-    const sens = await S.sensibilidades(emps, base, null, sigue);
+    panel.classList.remove("calculando"); xPintar(); rCasos(); rBanda(desde, hasta);
+    const sens = await S.sensibilidades(emps, base, null, sigue, sim);
     if (!sens || !sigue()) return;
     X.sens = sens; xPintar();
   }
+  // Ícono de ajuste: semilla y corridas. No se guarda: al recargar la página vuelven los valores del TIF
+  function ajusteInit() {
+    const S = window.BIStats, caja = $("#ajuste"), boton = $("#b-ajuste"), error = $("#a-error"), campos = { corridas: $("#a-corridas"), semilla: $("#a-semilla") };
+    const llenar = () => { Object.entries(campos).forEach(([k, el]) => { el.value = X.sim[k]; el.removeAttribute("aria-invalid"); }); error.hidden = true; };
+    const abrirCaja = si => { caja.hidden = !si; boton.setAttribute("aria-expanded", si); if (si) { llenar(); campos.corridas.focus(); } };
+    const usar = (corridas, semilla) => { X.sim = S.ajuste(corridas, semilla); llenar(); xCalcular(); };
+    const leer = k => { const t = campos[k].value.trim().replace(/[.\s]/g, ""), v = /^\d+$/.test(t) ? +t : NaN, [a, b] = S.LIMITES[k], ok = v >= a && v <= b; campos[k].setAttribute("aria-invalid", !ok); return ok ? v : null; };
+    boton.onclick = () => abrirCaja(caja.hidden);
+    caja.onsubmit = ev => { ev.preventDefault(); const c = leer("corridas"), s = leer("semilla"), L = S.LIMITES;
+      if (c == null || s == null) { error.textContent = c == null ? `Las corridas van de ${miles(L.corridas[0])} a ${miles(L.corridas[1])}, sin decimales.` : `La semilla es un número entero de ${L.semilla[0]} a ${miles(L.semilla[1])}.`; error.hidden = false; return; }
+      usar(c, s); abrirCaja(false); boton.focus(); };
+    $("#a-otra").onclick = () => { const c = leer("corridas"); usar(c ?? X.sim.corridas, 1 + Math.floor(Math.random() * 99999999)); };
+    $("#a-default").onclick = () => usar();
+    document.addEventListener("click", ev => { if (!caja.hidden && !ev.target.closest(".r-tit")) abrirCaja(false); });
+    caja.addEventListener("keydown", ev => { if (ev.key === "Escape") { abrirCaja(false); boton.focus(); } });
+  }
   function xInit() {
-    const hi = D.historia; if (!hi || !window.BIExcel) { $("#x-panel").hidden = true; return; }
-    const ids = Object.keys(hi.series).filter(e => hi.series[e].fecha.length);
-    ids.forEach(e => X.activos.add(e));
+    const hi = D.historia; if (!hi || !window.BIExcel) { $("#resultado").innerHTML = "<div class='banner'>Todavía no se generó la serie histórica.</div>"; return; }
+    const S = window.BIStats, ids = Object.keys(hi.series).filter(e => hi.series[e].fecha.length);
+    X.sim = S.ajuste(); ids.forEach(e => X.activos.add(e));
     const todas = ids.flatMap(e => hi.series[e].fecha).sort(), recalc = () => { clearTimeout(X.t); X.t = setTimeout(xCalcular, 250); };
     $("#x-desde").min = $("#x-hasta").min = todas[0]; $("#x-desde").max = $("#x-hasta").max = todas.at(-1);
-    const poner = (a, b) => { $("#x-desde").value = a; $("#x-hasta").value = b; recalc(); };
-    $("#x-desde").value = TIF[0]; $("#x-hasta").value = TIF[1];
+    const poner = (a, b) => { $("#x-desde").value = a; $("#x-hasta").value = b; X.ver = versionPorFecha(b); $("#x-ver").value = X.ver; recalc(); };
+    $("#x-desde").value = TIF[0]; $("#x-hasta").value = TIF[1]; $("#x-ver").value = X.ver; $("#x-pct").value = X.pct;
     $("#x-tif").onclick = () => poner(TIF[0], TIF[1]); $("#x-usar").onclick = () => poner(H.desde, H.hasta);
-    $("#x-desde").onchange = $("#x-hasta").onchange = recalc;
-    $("#x-nsim").textContent = window.BIStats.NSIM.toLocaleString("es-AR");
-    try { const g = parseFloat(localStorage.getItem("bi_pct")); if (g >= 50 && g <= 99.9) X.pct = g; } catch (e) {}
-    $("#x-pct").value = X.pct;
-    $("#x-pct").oninput = () => { const v = parseFloat($("#x-pct").value); if (v >= 50 && v <= 99.9) { X.pct = v; try { localStorage.setItem("bi_pct", v); } catch (e) {} xPintar(); } };
+    $("#x-desde").onchange = $("#x-hasta").onchange = () => poner($("#x-desde").value, $("#x-hasta").value);
+    $("#x-ver").onchange = () => { X.ver = $("#x-ver").value; recalc(); };
+    $("#x-nsim").textContent = `${miles(S.NSIM)} (se cambia con el ícono de ajuste)`;
+    $("#x-pct").oninput = () => { const v = parseFloat($("#x-pct").value.replace(",", ".")); if (v >= 50 && v <= 99.9) { X.pct = v; xPintar(); } };
     $("#x-pct").onchange = () => { $("#x-pct").value = X.pct; };
-    $("#x-emp").innerHTML = D.empresas.map(e => `<button type="button" data-e="${e.id}" aria-pressed="${X.activos.has(e.id)}" ${ids.includes(e.id) ? "" : "disabled title='Sin serie'"}><i style="background:${COL[e.id]}"></i>${e.id}</button>`).join("");
-    document.querySelectorAll("#x-emp button").forEach(b => b.onclick = () => { const e = b.dataset.e; X.activos.has(e) ? X.activos.delete(e) : X.activos.add(e); b.setAttribute("aria-pressed", X.activos.has(e)); recalc(); });
+    const chips = () => { $("#x-emp").innerHTML = D.empresas.map(e => `<button type="button" data-e="${e.id}" aria-pressed="${X.activos.has(e.id)}" ${ids.includes(e.id) ? "" : "disabled title='Sin serie'"}><i style="background:${COL[e.id]}"></i>${e.id}</button>`).join(""); };
+    chips();
+    $("#x-emp").onclick = ev => { const b = ev.target.closest("button[data-e]"); if (!b) return; const e = b.dataset.e; X.activos.has(e) ? X.activos.delete(e) : X.activos.add(e); chips(); recalc(); };
+    $("#x-tesis").onclick = () => { ids.forEach(e => X.activos.add(e)); chips(); X.pct = PCT_TIF; $("#x-pct").value = X.pct; X.sim = S.ajuste(); X.grupo = "Total"; poner(TIF[0], TIF[1]); };
+    const elegirGrupo = ev => { const f = ev.target.closest(".r-fila"); if (!f) return; X.grupo = f.dataset.g; xPintar(); [...document.querySelectorAll(".r-fila")].find(x => x.dataset.g === X.grupo)?.focus({ preventScroll: true }); };
+    $("#r-grupos").onclick = elegirGrupo;
+    $("#r-grupos").onkeydown = ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); elegirGrupo(ev); } };
+    $("#r-emp").onclick = ev => { const b = ev.target.closest("button[data-e]"); if (b) { X.emp = b.dataset.e; X.caso = -1; rCasos(); } };
+    $("#r-casos").onclick = ev => { const c = ev.target.closest(".r-caso"); X.caso = c && +c.dataset.c !== X.caso ? +c.dataset.c : -1; rCasos(); };
+    ajusteInit();
     $("#x-bajar").onclick = () => {
       const desde = $("#x-desde").value, hasta = $("#x-hasta").value, empresas = [...X.activos], est = $("#x-estado");
       if (!desde || !hasta || desde > hasta) { est.textContent = "Revisá el rango: 'Desde' tiene que ser anterior a 'Hasta'."; return; }
       if (!empresas.length) { est.textContent = "Elegí al menos una empresa."; return; }
       $("#x-bajar").disabled = true; est.textContent = "Armando el Excel…";
-      window.BIExcel.exportar(D, { desde, hasta, empresas, CAMPOS, percentil: X.pct, avance: t => { est.textContent = t; } })
+      window.BIExcel.exportar(segunVersion(X.ver), { desde, hasta, empresas, CAMPOS, percentil: X.pct, simulacion: X.sim, avance: t => { est.textContent = t; } })
         .then(r => { est.textContent = `Listo: ${r.filas} días × ${r.empresas} empresas, percentil ${pctTxt()}. Control Excel vs web: máx. ${fmt(r.maxDif, 3)} USD/bbl.`; })
         .catch(err => { est.textContent = "No se pudo armar el Excel: " + err.message; })
         .finally(() => { $("#x-bajar").disabled = false; });
     };
     // se calcula la primera vez que el panel se ve: no frena la carga de la página
     if (window.IntersectionObserver) { const ob = new IntersectionObserver(v => { if (v.some(x => x.isIntersecting)) { ob.disconnect(); xCalcular(); } }); ob.observe($("#x-panel")); } else xCalcular();
+  }
+  function tipsInit() {      // globo de los gráficos: cualquier elemento con data-tip
+    const t = document.createElement("div"); t.className = "tip-libre"; t.hidden = true; document.body.appendChild(t);
+    document.addEventListener("pointermove", ev => {
+      const el = ev.target.closest?.("[data-tip]"); if (!el) { t.hidden = true; return; }
+      t.textContent = el.dataset.tip; t.hidden = false;
+      t.style.left = Math.min(ev.clientX + 14, innerWidth - t.offsetWidth - 8) + "px"; t.style.top = (ev.clientY + t.offsetHeight + 24 > innerHeight ? ev.clientY - t.offsetHeight - 12 : ev.clientY + 16) + "px";
+    });
+    document.addEventListener("scroll", () => { t.hidden = true; }, { passive: true });
   }
 
   cargar().then(d => {
@@ -1908,15 +2251,14 @@ dialog#supuestos{width:min(820px,calc(100vw - 32px));max-height:calc(100vh - 48p
     $("#b-sup").onclick = () => abrirSup();
     $("#b-sup-cerrar").onclick = () => $("#supuestos").close ? $("#supuestos").close() : $("#supuestos").removeAttribute("open");
     $("#supuestos").addEventListener("click", ev => { if (ev.target.id === "supuestos") $("#supuestos").close(); });
-    $("#resultado").addEventListener("click", ev => { const b = ev.target.closest("[data-sup]"); if (b) abrirSup(b.dataset.sup); });
+    $("#e-res").addEventListener("click", ev => { const b = ev.target.closest("[data-sup]"); if (b) abrirSup(b.dataset.sup); });
     $("#b-cerrar").onclick = () => $("#notas").close ? $("#notas").close() : $("#notas").removeAttribute("open");
     $("#notas").addEventListener("click", ev => { if (ev.target.id === "notas") $("#notas").close(); });
     document.querySelectorAll(".dlg-tabs button").forEach(b => b.onclick = () => notasTab(b.dataset.n)); abrir(D.empresas[0].id);
     document.querySelectorAll("nav.tabs button").forEach(b => b.onclick = () => tab(b.dataset.tab));
-    $("#b-reset").onclick = () => { over = {}; sintetico = false; tablaInputs(); calcular(); };
+    $("#b-reset").onclick = () => { over = overs[sel] = {}; delete proyeccion[sel]; sintetico = false; tablaInputs(); calcular(); };
     $("#b-sint").onclick = () => { over = {}; sintetico = true; tablaInputs(); calcular(); };
-    let t = null; try { t = localStorage.getItem("bi_tab"); } catch (e) {}
-    if (t && document.getElementById(t)) tab(t);
+    tipsInit(); irAlEnlace(); window.addEventListener("popstate", irAlEnlace);
   }).catch(err => { document.querySelector("main").innerHTML = `<div class="banner warn"><strong>No se pudieron cargar los datos.</strong> ${esc(err.message)}. Corré <span class="mono">python -m pipeline.run_all</span> para generar data.json.</div>`; });
 })();
 </script>

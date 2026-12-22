@@ -30,19 +30,19 @@ a{color:var(--accent)}
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 /* header */
-header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:14px 0}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px 0}
 .brand{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;justify-content:space-between}
 .brand-l{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;min-width:0;flex:1 1 320px}
 .logo{display:flex;align-items:center;gap:10px;flex:none}
-.logo svg{width:34px;height:55px;display:block;flex:none}
+.logo svg{width:24px;height:39px;display:block;flex:none}
 .logo .gota{fill:var(--ink)} .logo .cot{stroke:var(--bg)}
-.brand h1{font:700 23px/1.06 "Space Grotesk",var(--f-disp);letter-spacing:-.01em;text-wrap:initial}
+.brand h1{font:700 19px/1.06 "Space Grotesk",var(--f-disp);letter-spacing:-.01em;text-wrap:initial}
 .brand h1 span{display:block}
 .brand-txt{flex:1 1 300px;min-width:0;border-left:1px solid var(--line);padding-left:18px}
 .brand p{margin:0;color:var(--muted);font-size:13px;line-height:1.4}
 .brand p.tif{color:var(--ink);font-weight:500}
 @media (max-width:720px){header.top{position:static}.brand-txt{flex-basis:100%;border-left:0;padding-left:0}}
-nav.tabs{display:flex;gap:4px;margin-top:12px;overflow-x:auto}
+nav.tabs{display:flex;gap:4px;margin-top:6px;overflow-x:auto}
 nav.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:8px 12px;cursor:pointer;color:var(--muted);font-weight:600;white-space:nowrap}
 nav.tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--accent)}
 main{padding-top:24px;display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
@@ -195,6 +195,46 @@ dialog#supuestos{width:min(820px,calc(100vw - 32px));max-height:calc(100vh - 48p
 .filtros{display:flex;flex-wrap:wrap;gap:6px}
 .filtros button{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:4px 10px;font-size:12px;cursor:pointer}
 .filtros button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hchart .r-et,.r-graf .r-et{fill:var(--ink);font-weight:600}
+:root{--barra:#B4C0BC}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--barra:#4A5B56}}
+:root[data-theme="dark"]{--barra:#4A5B56}
+.r-dos{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;margin-top:20px}
+@media (max-width:900px){.r-dos{grid-template-columns:minmax(0,1fr)}}
+.r-tit{display:flex;align-items:center;gap:8px;position:relative}
+.r-tit h3{font-size:16px}
+.r-graf{position:relative}
+#r-grupos svg,#r-histo svg{min-width:0}
+@media (max-width:600px){#r-histo text{font-size:18px}#r-grupos text{font-size:14.5px}}
+#r-histo:empty{aspect-ratio:640/300}#r-grupos:empty{aspect-ratio:520/310}#r-casos:empty{aspect-ratio:1000/340}
+.r-fila,.r-caso{cursor:pointer}.r-fondo{fill:transparent}
+.r-fila:hover .r-fondo{fill:var(--soft)}.r-fila[aria-pressed="true"] .r-fondo{fill:var(--accent-soft)}
+.r-graf .r-nom{fill:var(--ink)}
+.r-fila:focus-visible{outline:none}.r-fila:focus-visible .r-fondo{stroke:var(--accent);stroke-width:2}
+.r-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:start;gap:8px 16px}
+.r-estado{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.chip.aviso{background:var(--crude-soft);color:var(--ink)}
+.r-lect{font:600 21px/1.35 var(--f-disp);margin:10px 0 0;max-width:62ch;text-wrap:pretty}
+.calculando .kpis,.calculando .r-graf{opacity:.4}
+.r-ley{display:flex;flex-wrap:wrap;gap:4px 16px;margin:6px 0 0;padding:0;list-style:none;font-size:12px;color:var(--muted)}
+.r-ley li{display:inline-flex;align-items:center;gap:6px}.r-ley svg{width:14px;height:14px;flex:none}
+.tip-libre{position:fixed;pointer-events:none;z-index:20;max-width:280px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:7px 10px;font-size:12.5px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.14)}
+.b-ajuste{display:inline-grid;place-items:center;width:28px;height:28px;padding:0;border:1px solid transparent;border-radius:4px;background:none;color:var(--muted);cursor:pointer}
+.b-ajuste:hover,.b-ajuste[aria-expanded="true"]{color:var(--ink);border-color:var(--line);background:var(--soft)}
+.b-ajuste svg{width:16px;height:16px}
+.b-ajuste.cambiado{color:var(--crude);border-color:var(--crude)}
+.ajuste{position:absolute;z-index:6;top:34px;left:0;width:min(330px,calc(100vw - 72px));background:var(--surface);border:1px solid var(--line);border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.16);padding:14px;display:grid;gap:10px}
+.ajuste label{display:grid;grid-template-columns:1fr 130px;align-items:center;gap:10px;font-weight:600;font-size:14px}
+.ajuste input{padding:6px 8px;border:1px solid var(--line);border-radius:4px;background:var(--bg);font:14px var(--f-mono);text-align:right;width:100%}
+.ajuste input[aria-invalid="true"],td input.mal{border-color:var(--bad)}
+.ajuste p{margin:0}
+.error{color:var(--bad);font-size:12.5px}
+.leido{display:block;font-size:11.5px;color:var(--muted);text-align:right;margin-top:2px;max-width:150px}
+.leido.error{color:var(--bad)}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ctrl input,.ctrl select{max-width:100%}
+.ctrl label{min-width:0}
+details.xdet>.tbl,details.xdet>p.sub{margin-top:10px}
 </style>
 
 <header class="top"><div class="wrap">
@@ -207,15 +247,14 @@ dialog#supuestos{width:min(820px,calc(100vw - 32px));max-height:calc(100vh - 48p
       <div class="brand-txt">
         <p class="tif">Trabajo de Investigación Final de estudiantes de la Licenciatura en Finanzas · UADE · 2C2026</p>
         <p>Gastón Latigano · Santiago Fabiani · Mateo Murray · Nicolás Ramirez Silva</p>
-        <p>Qué precio del Brent está pagando el mercado en seis petroleras</p>
       </div>
     </div>
-    <div class="hdr-btns"><button class="btn-notas" id="b-sup" aria-haspopup="dialog">Supuestos del modelo</button>
-<button class="btn-notas" id="b-notas" aria-haspopup="dialog">Estado y pendientes <span class="badge" id="n-pend">—</span></button></div>
+    <div class="hdr-btns"><button class="btn-notas" id="b-sup" aria-haspopup="dialog">Supuestos del modelo</button></div>
   </div>
   <nav class="tabs" role="tablist">
-    <button role="tab" id="tab-panel" aria-selected="true" data-tab="panel">Panel</button>
+    <button role="tab" id="tab-resultado" aria-selected="true" data-tab="resultado">Resultado</button>
     <button role="tab" id="tab-serie" aria-selected="false" data-tab="serie">Serie histórica</button>
+    <button role="tab" id="tab-hoy" aria-selected="false" data-tab="hoy">Hoy</button>
     <button role="tab" id="tab-empresa" aria-selected="false" data-tab="empresa">Empresa</button>
     <button role="tab" id="tab-como" aria-selected="false" data-tab="como">Cómo funciona</button>
     <button role="tab" id="tab-fuentes" aria-selected="false" data-tab="fuentes">Datos y fuentes</button>
@@ -223,15 +262,79 @@ dialog#supuestos{width:min(820px,calc(100vw - 32px));max-height:calc(100vh - 48p
 </div></header>
 
 <main class="wrap">
-  <section role="tabpanel" id="panel">
-    <div class="tape" id="tape"></div>
-    <div class="banner" id="estado-banner"></div>
-    <div class="panel">
-      <h2>Los seis implícitos contra la curva</h2>
-      <p class="sub">Cada marca es el Brent que iguala la valuación de la empresa con su capitalización. La línea es la curva de futuros ICE Brent; el punto, el spot.</p>
-      <div class="chart" id="rail"></div>
+  <section role="tabpanel" id="resultado">
+    <div class="panel" id="x-panel">
+      <div class="r-cab"><span class="lbl">Prueba de la hipótesis</span><div class="r-estado"><span class="chip" id="x-chip"></span><button class="btn" id="x-tesis" type="button" hidden>Volver a la configuración de la tesis</button></div></div>
+      <h2>¿Los desvíos amplios de la prima son transitorios?</h2>
+      <p class="r-lect" id="x-lect" aria-live="polite"></p>
+      <div class="kpis" id="x-kpis"></div>
+      <details class="xdet" id="x-muestra"><summary>Cambiar la muestra: <span id="x-resumen"></span></summary>
+        <div class="ctrl" style="margin-top:12px">
+          <label class="lbl" for="x-desde">Desde <input type="date" id="x-desde"></label>
+          <label class="lbl" for="x-hasta">Hasta <input type="date" id="x-hasta"></label>
+          <div class="btns"><button class="btn" id="x-tif" type="button">Ventana de la tesis</button><button class="btn" id="x-usar" type="button">Usar el rango de Serie histórica</button></div>
+          <label class="lbl" for="x-pct">Percentil del umbral <input type="number" id="x-pct" min="50" max="99.9" step="0.5" value="95"></label>
+          <label class="lbl" for="x-ver">Otros costos de YPF y Petrobras <select id="x-ver"><option value="entrega">Los del TIF entregado (17/11)</option><option value="corregida">Corregidos después (18/11)</option></select></label>
+        </div>
+        <div class="chips-sel" id="x-emp" aria-label="Empresas a incluir"></div>
+      </details>
+      <div class="r-dos">
+        <div>
+          <div class="r-tit"><h3>Referencia simulada sin reversión</h3>
+            <button class="b-ajuste" id="b-ajuste" type="button" aria-expanded="false" aria-controls="ajuste" aria-label="Ajustar semilla y cantidad de corridas" title="Ajustar semilla y corridas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button>
+            <form class="ajuste" id="ajuste" hidden novalidate>
+              <label for="a-corridas">Corridas <input id="a-corridas" inputmode="numeric" autocomplete="off"></label>
+              <label for="a-semilla">Semilla <input id="a-semilla" inputmode="numeric" autocomplete="off"></label>
+              <p class="error" id="a-error" role="alert" hidden></p>
+              <p class="note">La semilla fija los números al azar: con la misma, el resultado se repite. Más corridas dan un umbral más estable y tardan más. Al recargar la página vuelven los valores del TIF.</p>
+              <div class="btns"><button class="btn primary" type="submit">Simular</button><button class="btn" type="button" id="a-otra">Otra semilla al azar</button><button class="btn" type="button" id="a-default">Valores del TIF</button></div>
+            </form></div>
+          <p class="sub" id="r-histo-sub"></p>
+          <div class="chart r-graf" id="r-histo"></div>
+        </div>
+        <div>
+          <div class="r-tit" style="min-height:28px"><h3>Regreso por grupo, frente a su umbral</h3></div>
+          <p class="sub">Tocá un grupo para ver su simulación. Por empresa hay pocos casos: el contraste es el total.</p>
+          <div class="chart r-graf" id="r-grupos"></div>
+          <ul class="r-ley"><li><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="5" fill="var(--crude)"/></svg>Observado, supera</li><li><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="4.5" fill="none" stroke="var(--crude)" stroke-width="2"/></svg>Observado, iguala o no supera</li><li><svg viewBox="0 0 14 14"><path d="M7 1v12" stroke="var(--ink)" stroke-width="2.5"/></svg>Umbral</li><li><svg viewBox="0 0 14 14"><path d="M7 3v8" stroke="var(--muted)" stroke-width="1.5"/></svg>Media sin reversión</li></ul>
+        </div>
+      </div>
+      <details class="xdet"><summary>Tabla completa por grupo</summary><div class="tbl"><table id="x-tabla"></table></div></details>
+      <details class="xdet"><summary>Sensibilidades</summary><p class="sub" id="x-sens-sub"></p><div class="tbl"><table id="x-sens"></table></div></details>
+      <details class="xdet"><summary>Dinámica de la prima con un mismo balance</summary><p class="sub">Evidencia complementaria. Un ρ cercano a 1 y una vida media larga indican una prima persistente en nivel, aunque los desvíos respecto de la banda móvil regresen.</p><div class="tbl"><table id="x-din"></table></div></details>
+      <details class="xdet"><summary>Cómo se calcula y qué limitaciones tiene</summary>
+        <ul>
+          <li><b>Prima:</b> Brent implícito con el último balance publicado menos el primer futuro de Brent, en USD/bbl.</li>
+          <li><b>Rango habitual:</b> media de las 20 ruedas previas ± 2 desvíos estándar, recalculada con los parámetros del balance vigente.</li>
+          <li><b>Desvío amplio (caso):</b> primera rueda fuera del rango; las ruedas consecutivas fuera forman un solo caso, con su distancia inicial d0 a la media.</li>
+          <li><b>Regreso:</b> en alguna de las 10 ruedas siguientes, con el balance del día del desvío, la prima vuelve al rango vigente o lo cruza y recorre hacia la media al menos ½ d0. Si no regresó y faltan ruedas para completar el plazo, el caso queda censurado y no entra en el denominador.</li>
+          <li><b>Referencia:</b> <span id="x-nsim"></span> corridas de la misma regla sobre una prima sin reversión: CO1 observado menos un implícito que cambia con β·ΔCO1 más residuos remuestreados por fecha y en conjunto entre empresas (conserva volatilidad y correlación), más ruido de cierre medido con la autocovarianza de esos residuos.</li>
+          <li><b>Umbral:</b> el análisis usa P95; el percentil se puede cambiar arriba para ver cuánto depende el resultado de esa elección.</li>
+          <li><b>Convenciones (8.3.2):</b> la ventana de 20 ruedas no incluye la del día y el rango sigue moviéndose durante la evaluación. Los casos cuyo plazo atraviesa la publicación de un balance se informan también por separado.</li>
+          <li><b>Limitaciones:</b> el CO1 de Bloomberg es el cierre del día, no el precio a la hora de cierre de cada acción; falta el control con CO12. El riesgo país de Argentina es el EMBI de ArgentinaDatos y el de Brasil, el CDS de Bloomberg: son medidas parecidas pero no iguales.</li>
+        </ul>
+      </details>
     </div>
-    <div class="cards" id="cards"></div>
+    <div class="panel">
+      <h2>La prima de cada empresa y sus desvíos amplios</h2>
+      <p class="sub">La línea es la prima; la franja, su rango habitual (media de 20 ruedas ± 2 desvíos). Cada marca es la primera rueda fuera del rango. Tocá una para ver cuánto tardó en regresar.</p>
+      <div class="chips-sel" id="r-emp" aria-label="Empresa del gráfico"></div>
+      <div class="chart r-graf" id="r-casos"></div>
+      <ul class="r-ley"><li><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="5" fill="var(--ok)"/></svg>Regresa en 10 ruedas</li><li><svg viewBox="0 0 14 14"><path d="M2 2l10 10m0-10L2 12" stroke="var(--bad)" stroke-width="2.5"/></svg>No regresa</li><li><svg viewBox="0 0 14 14"><path d="M7 0v14" stroke="var(--muted)" stroke-dasharray="1 3"/></svg>Entra un balance nuevo</li></ul>
+      <p class="note" id="r-caso" aria-live="polite"></p>
+      <details class="xdet"><summary>Lista de desvíos de la empresa</summary><div class="tbl"><table id="r-lista"></table></div></details>
+    </div>
+    <div class="panel">
+      <h2>¿Cuánto informa el nivel de la prima?</h2>
+      <p class="sub">La prima se lee como información del mercado solo cuando el CO1 queda fuera de la banda de sensibilidad (costo de capital ±1 punto y costos ±10 %). La banda no cubre el sesgo de especificación, así que estar fuera es necesario pero no suficiente.</p>
+      <div class="tbl"><table id="r-banda"></table></div>
+      <p class="note" id="r-banda-nota"></p>
+    </div>
+    <div class="panel">
+      <h2>Descargar en Excel</h2>
+      <p class="sub">Baja con la muestra, el percentil, la semilla y las corridas elegidas arriba: dashboard con gráficos, la prueba con sus fórmulas y una hoja por empresa con el despeje y la serie diaria. Necesita conexión a internet.</p>
+      <div class="xrow"><button class="btn primary" id="x-bajar" type="button">Descargar Excel (.xlsx)</button><span class="note" id="x-estado" role="status"></span></div>
+    </div>
   </section>
 
   <section role="tabpanel" id="serie" hidden>
@@ -246,45 +349,12 @@ dialog#supuestos{width:min(820px,calc(100vw - 32px));max-height:calc(100vh - 48p
           <select id="h-ref"><option value="brent_1l">CO1: primer futuro (Bloomberg)</option><option value="brent_spot">Spot Dated (FRED), solo comparación</option></select></label>
         <label class="lbl" for="h-vista">Ver
           <select id="h-vista"><option value="implicito">Brent implícito</option><option value="prima">Prima (implícito − referencia)</option></select></label>
+        <label class="lbl" for="h-ver">Otros costos de YPF y Petrobras <select id="h-ver"><option value="entrega">Los del TIF entregado (17/11)</option><option value="corregida">Corregidos después (18/11)</option></select></label>
       </div>
       <div class="chips-sel" id="h-emp"></div>
       <div class="chart hchart" id="h-chart"><div class="tip" id="h-tip" hidden></div></div>
+      <p class="note" id="h-ver-nota"></p>
       <p class="note" id="h-nota"></p>
-    </div>
-    <div class="panel" id="x-panel">
-      <h2>Prueba de la hipótesis: ¿los desvíos amplios de la prima son transitorios?</h2>
-      <p class="sub">La proporción de desvíos amplios que regresa a su rango habitual en el corto plazo debería superar el umbral de una referencia simulada sin reversión. Es una comparación descriptiva con una referencia, no una prueba de significación. Elegí rango, empresas y percentil del umbral: el Excel baja con la misma selección.</p>
-      <div class="ctrl">
-        <label class="lbl" for="x-desde">Desde <input type="date" id="x-desde"></label>
-        <label class="lbl" for="x-hasta">Hasta <input type="date" id="x-hasta"></label>
-        <div class="btns"><button class="btn" id="x-tif" type="button">Ventana de la tesis</button><button class="btn" id="x-usar" type="button">Usar el rango del gráfico</button></div>
-        <label class="lbl" for="x-pct">Percentil del umbral <input type="number" id="x-pct" min="50" max="99.9" step="0.5" value="95"></label>
-      </div>
-      <div class="chips-sel" id="x-emp" aria-label="Empresas a incluir"></div>
-      <div class="kpis" id="x-kpis" aria-live="polite"></div>
-      <p class="xlect" id="x-lect"></p>
-      <div class="tbl"><table id="x-tabla"></table></div>
-      <h3 class="xsub">Sensibilidades</h3>
-      <p class="sub">Cada fila recalcula los casos y la referencia con un parámetro distinto.</p>
-      <div class="tbl"><table id="x-sens"></table></div>
-      <h3 class="xsub">Dinámica de la prima con un mismo balance</h3>
-      <p class="sub">Evidencia complementaria. Un ρ cercano a 1 y una vida media larga indican una prima persistente en nivel, aunque los desvíos respecto de la banda móvil regresen.</p>
-      <div class="tbl"><table id="x-din"></table></div>
-      <details class="xdet"><summary>Cómo se calcula y qué falta definir</summary>
-        <ul>
-          <li><b>Prima:</b> Brent implícito con el último balance publicado menos el primer futuro de Brent, en USD/bbl.</li>
-          <li><b>Rango habitual:</b> media de las 20 ruedas previas ± 2 desvíos estándar, recalculada con los parámetros del balance vigente.</li>
-          <li><b>Desvío amplio (caso):</b> primera rueda fuera del rango; las ruedas consecutivas fuera forman un solo caso, con su distancia inicial d0 a la media.</li>
-          <li><b>Regreso:</b> en alguna de las 10 ruedas siguientes, con el balance del día del desvío, la prima vuelve al rango vigente o lo cruza y recorre hacia la media al menos ½ d0. Si no regresó y faltan ruedas para completar el plazo, el caso queda censurado y no entra en el denominador.</li>
-          <li><b>Referencia:</b> <span id="x-nsim"></span> corridas de la misma regla sobre una prima sin reversión: CO1 observado menos un implícito que cambia con β·ΔCO1 más residuos remuestreados por fecha y en conjunto entre empresas (conserva volatilidad y correlación), más ruido de cierre medido con la autocovarianza de esos residuos.</li>
-          <li><b>Umbral:</b> el análisis usa P95 (decisión del grupo); el percentil se puede cambiar arriba para ver cuánto depende el resultado de esa elección.</li>
-          <li><b>A confirmar por el grupo:</b> que la ventana excluya el día del desvío y que el rango siga moviéndose durante la evaluación.</li>
-          <li><b>Limitaciones:</b> el CO1 de Bloomberg es el cierre del día, no el precio a la hora de cierre de cada acción; falta el control con CO12. El riesgo país de Argentina es el EMBI de ArgentinaDatos y el de Brasil, el CDS de Bloomberg: son medidas parecidas pero no iguales.</li>
-        </ul>
-      </details>
-      <h3 class="xsub">Descargar en Excel</h3>
-      <p class="sub">Dashboard con gráficos conectados a las celdas, esta prueba con sus fórmulas, una hoja por empresa con el despeje y el Brent implícito diario con el CO1.</p>
-      <div class="xrow"><button class="btn primary" id="x-bajar" type="button">Descargar Excel (.xlsx)</button><span class="note" id="x-estado" role="status"></span></div>
     </div>
     <div class="panel">
       <h2>Prima de Brent implícito: signo, magnitud y variabilidad</h2>
@@ -303,15 +373,27 @@ dialog#supuestos{width:min(820px,calc(100vw - 32px));max-height:calc(100vh - 48p
     </div>
   </section>
 
+  <section role="tabpanel" id="hoy" hidden>
+    <div class="tape" id="tape"></div>
+    <div class="banner" id="estado-banner"></div>
+    <div class="panel">
+      <h2>Los seis implícitos contra la curva</h2>
+      <p class="sub">Cada marca es el Brent que iguala la valuación de la empresa con su capitalización. La línea es la curva de futuros ICE Brent; el punto, el spot. Son datos de hoy: los resultados del TIF están en la pestaña Resultado.</p>
+      <div class="chart" id="rail"></div>
+      <p class="note" id="rail-nota"></p>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+
   <section role="tabpanel" id="empresa" hidden>
     <div class="sel" id="sel"></div>
     <div class="two">
       <div class="panel prose" id="ficha"></div>
-      <div class="panel" id="resultado"></div>
+      <div class="panel" id="e-res"></div>
     </div>
     <div class="panel">
       <h2>Inputs del modelo</h2>
-      <p class="sub">Se completan solos desde el último balance cuando hay fuente automática (yfinance, SEC, CVM, Secretaría de Energía); los que no tienen API salen del último reporte citado. Cualquier campo se puede pisar para simular: cambia de color y el resultado se recalcula al instante. Para que un cambio quede fijo, se carga en <span class="mono">inputs/operativos.csv</span>.</p>
+      <p class="sub">Se completan solos desde el último balance cuando hay fuente automática (yfinance, SEC, CVM, Secretaría de Energía); los que no tienen API salen del último reporte citado. Cualquier campo se puede pisar para simular: cambia de color y el resultado se recalcula al instante. Usá coma para los decimales (2.000,5). Los cambios se mantienen al pasar de una empresa a otra y se borran al recargar la página.</p>
       <div class="btns" style="margin-bottom:12px">
         <button class="btn" id="b-reset">Volver a los datos cargados</button>
         <button class="btn danger" id="b-sint">Probar con caso sintético</button>
@@ -336,7 +418,7 @@ dialog#supuestos{width:min(820px,calc(100vw - 32px));max-height:calc(100vh - 48p
       <p><b>Refinación:</b> EBITDA de 12 meses de los segmentos no-upstream × (1 − impuesto) × factor de descuento, con el mismo WACC y el mismo horizonte que el upstream. No usa múltiplos ni valor terminal (7.4). El capex y el SG&amp;A consolidados ya se cargan al flujo del upstream.</p>
       <p><b>Riesgo país:</b> diferencial soberano de cada rueda dentro del WACC (7.4 y 8.2). Argentina: EMBI (ArgentinaDatos), porque el CDS de la terminal trae saltos y un hueco de cinco meses. Brasil: CDS a 5 años (Bloomberg). Norteamérica: 0. La prima de mercado sigue siendo la de Damodaran, fija por balance.</p>
       <p><b>Prima de Brent implícito:</b> diferencia diaria, en USD/bbl, entre el implícito y el CO1. Es positiva si la cotización incorpora un barril más caro que el de futuros y negativa si lo incorpora más barato.</p>
-      <p><b>Modo proyección:</b> la misma cadena hacia adelante. Fijás un Brent y ves a qué precio debería cotizar la acción.</p>
+      <p><b>Modo proyección:</b> la misma cadena hacia adelante. Fijás un Brent y ves qué precio por acción da el modelo. No es una recomendación ni un pronóstico.</p>
       <p><b>Banda (8.3):</b> el implícito se recalcula con el costo de capital ±1 punto porcentual y los costos (lifting y otros) ±10 %, de a un supuesto por vez. Son supuestos preliminares: cubren la incertidumbre de los parámetros, no el sesgo de especificación del método.</p>
       <p class="note">Qué queda afuera: eventos posteriores al balance (litigios, cambios de management, regulación no anticipada). Si una empresa da un implícito raro, la primera hipótesis es un evento que el modelo no ve, no que el mercado se equivocó con el petróleo.</p>
     </div>
@@ -349,14 +431,14 @@ dialog#supuestos{width:min(820px,calc(100vw - 32px));max-height:calc(100vh - 48p
   </section>
 
   <section role="tabpanel" id="fuentes" hidden>
-    <div class="panel"><h2>Estado de las fuentes</h2><p class="sub" id="gen"></p><div class="tbl"><table id="t-fuentes"></table></div></div>
+    <div class="panel"><div class="r-cab"><h2>Estado de las fuentes</h2><button class="btn" id="b-notas" aria-haspopup="dialog">Notas internas del equipo</button></div><p class="sub" id="gen"></p><div class="tbl"><table id="t-fuentes"></table></div></div>
     <div class="panel"><h2>Documentos leídos en EDGAR</h2><p class="sub">Último reporte de resultados de cada empresa. Si un patrón no encuentra un dato (porque cambió el formato del reporte), queda listado acá y el campo pasa al siguiente nivel de fuente.</p><div class="tbl"><table id="t-edgar"></table></div></div>
     <div class="panel"><h2>Datos de balance tomados automáticamente</h2><p class="sub">Deuda neta = deuda financiera − caja e inversiones corrientes. Hay que verificarla contra el filing antes de usarla en el TIF.</p><div class="tbl"><table id="t-fund"></table></div></div>
     <div class="banner warn"><strong>Bloomberg.</strong> Es la fuente principal del TIF (8.1). Los estados contables y el CO1 histórico ya salen de la terminal; el CO1 posterior a la última exportación y las cotizaciones de esta página siguen en Yahoo Finance. Los resultados de la entrega final tienen que correrse con las cotizaciones de Bloomberg.</div>
   </section>
 </main>
 <dialog id="notas" aria-labelledby="notas-t">
-  <div class="dlg-head"><h2 id="notas-t">Estado y pendientes</h2><button class="btn" id="b-cerrar" aria-label="Cerrar">Cerrar</button></div>
+  <div class="dlg-head"><h2 id="notas-t">Notas internas del equipo</h2><button class="btn" id="b-cerrar" aria-label="Cerrar">Cerrar</button></div>
   <p class="note" id="notas-fecha"></p>
   <nav class="dlg-tabs" role="tablist">
     <button role="tab" aria-selected="true" data-n="n-imp" id="nt-imp">Importante</button>
