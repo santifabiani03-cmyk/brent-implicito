@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-25T02:44:08+00:00",
+  "actualizado": "2026-12-26T02:34:21+00:00",
   "fuentes": {
     "spot": "FRED DCOILBRENTEU (EIA, Europe Brent Spot Price FOB)",
     "futuros": "ICE Brent vía Yahoo Finance (BZ=F y contratos BZ<mes><año>.NYM)"
