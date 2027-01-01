@@ -1,11 +1,11 @@
 {
-  "actualizado": "2026-12-31T03:02:51+00:00",
+  "actualizado": "2027-01-01T03:09:36+00:00",
   "errores": {
-    "argentina": "GET falló: http://www.energia.gob.ar/contenidos/archivos/Reorganizacion/informacion_del_mercado/mercado_hidrocarburos/informacion_estadistica/regalias/Regalias_CRUDO.zip → HTTPConnectionPool(host='www.energia.gob.ar', port=80): Max retries exceeded with url: /contenidos/archivos/Reorganizacion/informacion_del_mercado/mercado_hidrocarburos/informacion_estadistica/regalias/Regalias_CRUDO.zip (Caused by ConnectTimeoutError(<HTTPConnection(host='www.energia.gob.ar', port=80) at 0x7f011567a240>, 'Connection to www.energia.gob.ar timed out. (connect timeout=120)'))"
+    "argentina": "GET falló: http://www.energia.gob.ar/contenidos/archivos/Reorganizacion/informacion_del_mercado/mercado_hidrocarburos/informacion_estadistica/regalias/Regalias_CRUDO.zip → HTTPConnectionPool(host='www.energia.gob.ar', port=80): Max retries exceeded with url: /contenidos/archivos/Reorganizacion/informacion_del_mercado/mercado_hidrocarburos/informacion_estadistica/regalias/Regalias_CRUDO.zip (Caused by ConnectTimeoutError(<HTTPConnection(host='www.energia.gob.ar', port=80) at 0x7ff4bc028ef0>, 'Connection to www.energia.gob.ar timed out. (connect timeout=120)'))"
   },
   "rf": {
-    "valor": 0.0507,
-    "fecha": "2026-12-29",
+    "valor": 0.0506,
+    "fecha": "2026-12-30",
     "fuente": "FRED DGS10 (UST 10 años)"
   },
   "damodaran": {
